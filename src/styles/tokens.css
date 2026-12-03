@@ -1,0 +1,24 @@
+/* Design tokens (Architecture §12). T01 sets the font stacks only; colour, spacing,
+   type scale and focus ring are completed in T12. Light theme only (D4). */
+:root {
+  color-scheme: light;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+.prototype-banner {
+  margin: 0;
+  padding: 8px 16px;
+  font-weight: 600;
+}
