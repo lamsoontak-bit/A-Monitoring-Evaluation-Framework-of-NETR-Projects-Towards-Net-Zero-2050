@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.3.6 (4 Dec 2026). Supersedes v0.1–v0.3.5.
+**Status:** v0.3.7 (4 Dec 2026). Supersedes v0.1–v0.3.6.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -37,6 +37,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C15 | v0.3.4 (T08): R6a applies to `outcome` metrics; R6b treats a milestone completed after the snapshot as incomplete at the snapshot; `evaluateTriggers` raises no alerts for periods without project detail | §8 |
 | C16 | v0.3.5 (T09): R7 lives in `evidence.ts`; stale defined (marked stale, or dated more than 92 days before the snapshot); a missing value with a present record is not missing evidence | §5, §8 |
 | C17 | v0.3.6 (T10): selector shapes recorded (`Available<T>`); intervention card titles come from the trigger code; overview summary warning shown with project alerts only; Checkpoint 1 recorded in `docs/checkpoints/` | §8, §9 |
+| C18 | v0.3.7 (T11): routing rules in pure `state/routing.ts`; projects stay selectable in every period (they exist in all), interventions only in their own period; navigation pushes history, invalid hashes replace it | §5, §7 |
 
 ---
 
@@ -150,6 +151,7 @@ netr-outcomes-dashboard/
 │   │   ├── selectors.ts          # View-model builders per view
 │   │   └── format.ts             # Rounding, units, "Not available" text
 │   ├── state/
+│   │   ├── routing.ts            # Pure: hash parse/serialise, reducer, route rules
 │   │   ├── AppState.tsx          # Context + reducer
 │   │   └── useHashSync.ts        # State <-> URL hash
 │   ├── components/               # Shared UI (§10)
@@ -290,7 +292,8 @@ interface AppState {
   - `#interventions/2026-Q4/INT-SOL`
 
   The hash is split on `/`, never on `-`, because period IDs contain a hyphen. IDs are case-sensitive as seeded. If the hash is missing or invalid (unknown view, period or ID), the app opens `#overview/2026-Q4` and replaces the bad hash rather than adding a history entry.
-- **Changing the period** clears the selected project and intervention if they don't exist in the new period.
+- **Changing the period** clears the selected project and intervention if they don't exist in the new period. Projects exist in every period, so a project selection is kept (its figures show "Not available" in Q1–Q3); interventions exist only in their own period.
+- **History:** navigating in the app pushes a history entry (Back works); a missing or invalid hash is replaced, never pushed. An ID on `#overview`, an extra segment or a wrong-case ID is invalid.
 - **Cross-links:**
   Overview alert → Project Performance (project selected) → linked Intervention → back to the project.
 
