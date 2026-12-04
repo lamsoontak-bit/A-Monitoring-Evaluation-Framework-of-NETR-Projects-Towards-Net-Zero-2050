@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.3.4 (4 Dec 2026). Supersedes v0.1–v0.3.3.
+**Status:** v0.3.5 (4 Dec 2026). Supersedes v0.1–v0.3.4.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -35,6 +35,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C13 | v0.3.2 (T06): R1 scope is a list of project IDs; display rules for rounding, units and shortfall wording recorded | §8 |
 | C14 | v0.3.3 (T07): R5 result states defined (`complete`, `partial`, `refused`, `empty`) | §8 |
 | C15 | v0.3.4 (T08): R6a applies to `outcome` metrics; R6b treats a milestone completed after the snapshot as incomplete at the snapshot; `evaluateTriggers` raises no alerts for periods without project detail | §8 |
+| C16 | v0.3.5 (T09): R7 lives in `evidence.ts`; stale defined (marked stale, or dated more than 92 days before the snapshot); a missing value with a present record is not missing evidence | §5, §8 |
 
 ---
 
@@ -144,6 +145,7 @@ netr-outcomes-dashboard/
 │   │   ├── bundledSeed.ts        # Today's source: imports data/*.json, calls loadSeed
 │   │   ├── calculations.ts       # Rules 1–5 (§8)
 │   │   ├── triggers.ts           # Rule 6 trigger evaluation (§8)
+│   │   ├── evidence.ts           # Rule 7 evidence state and validation notes (§8)
 │   │   ├── selectors.ts          # View-model builders per view
 │   │   └── format.ts             # Rounding, units, "Not available" text
 │   ├── state/
@@ -316,7 +318,7 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 | R6a Outcome trigger | `outcomeBelowThreshold(obs, 0.9)` | For `outcome` metrics only. Fires when attainment is **strictly < 90%**, target > 0 and the measure is comparable. Exactly 90% does not fire (compared as a ratio, so 90/100 is exactly 0.9). | SOL fires (64%) |
 | R6b Overdue trigger | `criticalMilestoneOverdue(ms, asOfDate, 90)` | Fires for an incomplete critical milestone **more than** 90 days past `plannedDate`, measured from the **period snapshot date**, not today's date. Exactly 90 days does not fire. A milestone completed after the snapshot counts as incomplete at the snapshot. | GRID fires (95 days) |
 | R6c Grouping and check | `groupAlerts(alerts)` + `checkIntervention(intervention, groups)` | Groups fired alerts into one entry per project and trigger code (repeats merge). The groups are **only used to check** the seeded interventions: each seeded record gets a rule check ("Rule check confirms trigger" or a validation note if it doesn't match). The app never creates, edits or removes an intervention (P5). | 2 groups, matching seeded `INT-SOL` and `INT-GRID`; both confirmed |
-| R7 Evidence state | `evidenceState(obs, asOfDate)` | `missing` / `stale` / `unvalidated` / `ok`. Missing or stale evidence produces a *validation note*, never a performance judgement. | All Q4 evidence: synthetic, `unvalidated` |
+| R7 Evidence state | `evidenceState(obs, asOfDate)` | `missing` (no evidence record) / `stale` (marked stale, or dated more than 92 days before the snapshot) / `unvalidated` / `ok`. A missing *value* with a present record (e.g. GRID's forecast) is not missing evidence. Missing or stale evidence produces a *validation note*, never a performance judgement. | All Q4 evidence: synthetic, `unvalidated` |
 
 `evaluateTriggers(period, observations, milestones)` runs R6a and R6b for one period and returns alerts; for a period without project detail it returns none (P2).
 
