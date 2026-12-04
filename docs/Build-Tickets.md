@@ -32,7 +32,8 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 
 **Order:** T01 → (T02, T03, T12 in parallel) → T04 → T05 → (T06–T09, T11, T13 in parallel) → T10 → (T14–T16) → (T17, T18) → T19.
 **Coverage checkpoints (Arch §19):** after T10 ([Checkpoint 1: pass](checkpoints/checkpoint-1.md)), after T16, before T19.
-**Progress (4 Dec 2026):** T01–T10 built (PRs #2–#11). T02 still needs repo settings (branch rule on `main`) and decision D2.
+**Progress (4 Dec 2026):** T01–T10 built and merged (PRs #1–#11). T11–T13 built (PRs #21–#23, stacked, awaiting merge). T02 still needs repo settings (branch rule on `main`) and decision D2.
+**Built from:** Architecture v0.3.9.
 
 ---
 
@@ -131,31 +132,31 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 ### T11 · App state and hash routing
 **Implements:** §7 · **Size:** M · **Depends on:** T03
 **Acceptance:**
-- [ ] Single `AppState` context + reducer as §7
-- [ ] Hash form `#<view>/<period>[/<id>]`, split on `/` only: `#overview/2026-Q4`, `#projects/2026-Q4/SOL`, `#interventions/2026-Q4/INT-SOL`
-- [ ] Missing or invalid hash goes to `#overview/2026-Q4` with history replace
-- [ ] Changing period clears selections that don't exist in the new period
-- [ ] Unit tests cover parse/serialise round trips and every invalid case
+- [x] Single `AppState` context + reducer as §7
+- [x] Hash form `#<view>/<period>[/<id>]`, split on `/` only: `#overview/2026-Q4`, `#projects/2026-Q4/SOL`, `#interventions/2026-Q4/INT-SOL`
+- [x] Missing or invalid hash goes to `#overview/2026-Q4` with history replace
+- [x] Changing period clears selections that don't exist in the new period
+- [x] Unit tests cover parse/serialise round trips and every invalid case
 
 ### T12 · Tokens, layout and core components
 **Implements:** §9.4, §10, §12 · **Size:** M · **Depends on:** T01 · **Artboards:** Header, 6
 **Scope:** `tokens.css` (light only, D4); app layout with skip link and footer (provenance, emissions method caveat, commit SHA); `PrototypeBanner`, `PeriodSelector`, `ScopeLabel`, `StatusBadge`, `KpiCard`, `ValueOrState`, `ViewNav`.
 **Acceptance:**
-- [ ] Banner on every view, cannot be dismissed, text as §9.4
-- [ ] `StatusBadge` always shows icon shape + text + colour; red only for delayed/overdue
-- [ ] `ValueOrState` shows Not available / Not applicable / Unknown / Missing evidence with distinct wording and style
-- [ ] `PeriodSelector` announces changes via `aria-live`; native `<select>` below 600 px
-- [ ] `ViewNav`: header tabs on wide screens, bottom bar below 600 px
+- [x] Banner on every view, cannot be dismissed, text as §9.4
+- [x] `StatusBadge` always shows icon shape + text + colour; red only for delayed/overdue
+- [x] `ValueOrState` shows Not available / Not applicable / Unknown / Missing evidence with distinct wording and style
+- [x] `PeriodSelector` announces changes via `aria-live`; native `<select>` below 600 px
+- [x] `ViewNav`: header tabs on wide screens, bottom bar below 600 px
 
 ### T13 · Evidence, milestone, trend and breakdown components
 **Implements:** §10, §12 · **Size:** L · **Depends on:** T12 · **Artboards:** 1, 3, 4
 **Scope:** `EvidencePanel`, `MilestoneList`, `TrendChart` + `TrendTable`, `EmissionsBreakdown`.
 **Acceptance:**
-- [ ] `TrendChart`: hand-built SVG (D3), estimate vs demo target, shortfall shaded, selected period marked, "do not add quarters" note, text summary, table via toggle or `<details>`
-- [ ] Chart is always unfiltered portfolio data
-- [ ] `MilestoneList` shows planned/completed, critical flag, days overdue against the snapshot date
-- [ ] `EvidencePanel` shows all eight evidence fields from §10
-- [ ] `EmissionsBreakdown` shows counted projects + gap and the enabling-exclusion note
+- [x] `TrendChart`: hand-built SVG (D3), estimate vs demo target, shortfall shaded, selected period marked, "do not add quarters" note, text summary, table via toggle or `<details>`
+- [x] Chart is always unfiltered portfolio data
+- [x] `MilestoneList` shows planned/completed, critical flag, days overdue against the snapshot date
+- [x] `EvidencePanel` shows all eight evidence fields from §10
+- [x] `EmissionsBreakdown` shows counted projects + gap and the enabling-exclusion note
 
 ## Views
 
