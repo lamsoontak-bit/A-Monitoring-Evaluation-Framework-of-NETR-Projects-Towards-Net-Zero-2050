@@ -13,6 +13,7 @@ jobs:
   e2e-preview:
     if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,8 +22,15 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm install --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package.json') }}
+      - name: Install Playwright browser
+        timeout-minutes: 5
+        run: npx playwright install chromium
       - name: Playwright (preview)
+        timeout-minutes: 10
         run: npm run test:e2e
         env:
           BASE_URL: ${{ github.event.deployment_status.environment_url }}
