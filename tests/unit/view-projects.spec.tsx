@@ -75,7 +75,10 @@ describe('earlier period (Q2)', () => {
   const t = text(<ProjectPerformance vm={selectProjects(seed, '2026-Q2', 'GRID')} />);
 
   it('cells and detail figures read "Not available for this period"; no Q4 values', () => {
-    expect(t.match(/Not available for this period/g)!.length).toBeGreaterThanOrEqual(24);
+    // 4 rows x 5 cells = 20, plus output, outcome and risk in the detail. GRID's emissions say
+    // "Not applicable (enabling project)" instead, because that is true in every period.
+    expect(t.match(/Not available for this period/g)).toHaveLength(23);
+    expect(t).toContain('Not applicable (enabling project)');
     expect(t).toContain('Grid Upgrade Pilot');
     expect(t).not.toContain('95 days');
     expect(t).not.toContain('INT-GRID');
