@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.4 (4 Dec 2026), views complete. Supersedes v0.1–v0.3.9.
+**Status:** v0.4.1 (4 Dec 2026), views complete and tested. Supersedes v0.1–v0.4.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -41,6 +41,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C19 | v0.3.8 (T12): design tokens recorded; `AppLayout` added (skip link, banner, header, footer); badge icon and tone mapping fixed; the skip link moves focus without touching the hash | §10, §12 |
 | C20 | v0.3.9 (T13): breakdown contributions carry their own target and shortfall text from the selector; the trend chart leaves missing values out of its lines (never drawn at zero) | §9.1, §10 |
 | C21 | v0.4 (T14–T16): views built; views receive their view-model as a prop (testable without a browser); Dependabot no longer proposes major upgrades (D1); Checkpoint 2 recorded | §5, §9, §16 |
+| C22 | v0.4.1 (T17–T18): no design change. Acceptance now enforced by tests: axe (zero serious/critical, 7 pages × 1280/375 px), keyboard-only hero demo, 360 px no-overflow, every control ≥ 44 × 44 px (WCAG 2.5.8 inline-link exception), a focus ring on every Tab stop, and a token contrast unit test. Period options raised from 40 px to the 44 px token | §12, §13, §14 |
 
 ---
 
