@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.3.9 (4 Dec 2026). Supersedes v0.1–v0.3.8.
+**Status:** v0.4 (4 Dec 2026), views complete. Supersedes v0.1–v0.3.9.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -40,6 +40,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C18 | v0.3.7 (T11): routing rules in pure `state/routing.ts`; projects stay selectable in every period (they exist in all), interventions only in their own period; navigation pushes history, invalid hashes replace it | §5, §7 |
 | C19 | v0.3.8 (T12): design tokens recorded; `AppLayout` added (skip link, banner, header, footer); badge icon and tone mapping fixed; the skip link moves focus without touching the hash | §10, §12 |
 | C20 | v0.3.9 (T13): breakdown contributions carry their own target and shortfall text from the selector; the trend chart leaves missing values out of its lines (never drawn at zero) | §9.1, §10 |
+| C21 | v0.4 (T14–T16): views built; views receive their view-model as a prop (testable without a browser); Dependabot no longer proposes major upgrades (D1); Checkpoint 2 recorded | §5, §9, §16 |
 
 ---
 
@@ -180,7 +181,7 @@ netr-outcomes-dashboard/
 └── package.json
 ```
 
-**Dependency rule:** `views/` → `components/` → `domain/`. `domain/` imports nothing from the UI. Views read view-models from `selectors.ts` and never compute numbers themselves.
+**Dependency rule:** `views/` → `components/` → `domain/`. `domain/` imports nothing from the UI. Views read view-models from `selectors.ts` and never compute numbers themselves. `App.tsx` calls the selectors and passes each view its view-model as a prop.
 
 ---
 
@@ -478,7 +479,7 @@ A walkthrough with a representative user (D6) is a manual session and is recorde
 - Only **synthetic** data is committed. Every record carries `provenance: "synthetic"`.
 - No unpublished government data, internal slides or links go into the repo or the deployed site unless explicitly authorised.
 - The app has no backend, collects no personal data and uses no analytics in the MVP.
-- Third-party dependencies are pinned through the lockfile, with Dependabot alerts turned on.
+- Third-party dependencies are pinned through the lockfile, with Dependabot alerts turned on. Dependabot proposes minor and patch updates only; a major upgrade changes the agreed stack (D1) and is proposed deliberately.
 
 ---
 

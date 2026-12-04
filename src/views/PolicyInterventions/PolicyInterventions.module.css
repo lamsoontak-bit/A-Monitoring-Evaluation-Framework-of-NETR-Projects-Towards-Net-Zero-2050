@@ -1,0 +1,121 @@
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.view > * {
+  margin: 0;
+}
+.title {
+  font-size: var(--text-md);
+  font-family: var(--font-body);
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: calc(-1 * var(--space-3));
+}
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 36ch;
+}
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.counts > div {
+  min-width: 7rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.counts dt {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+.counts dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+.review {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--navy);
+  background: var(--surface-2);
+}
+.card {
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.selected {
+  border: 2px solid var(--warn-accent);
+}
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+.cardTitle {
+  font-size: var(--text-lg);
+}
+.project {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-weight: 600;
+}
+.fields {
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.fields > div {
+  display: grid;
+  grid-template-columns: minmax(10rem, max-content) minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.fields dt {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.fields dd {
+  margin: 0;
+}
+@media (max-width: 599px) {
+  .fields > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .project {
+    margin-left: 0;
+  }
+}
+.evidence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.id {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.confirmed {
+  color: var(--ok-fg);
+  font-weight: 600;
+}
+.notConfirmed {
+  color: var(--warn-fg);
+  font-weight: 600;
+}
+.footnote {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
