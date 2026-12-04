@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.3.3 (4 Dec 2026). Supersedes v0.1–v0.3.2.
+**Status:** v0.3.4 (4 Dec 2026). Supersedes v0.1–v0.3.3.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -34,6 +34,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C12 | v0.3.1 (T05): `bundledSeed.ts` added as today's seed source; integrity rules listed; `vite build` fails on an invalid seed | §5, §13, §17 |
 | C13 | v0.3.2 (T06): R1 scope is a list of project IDs; display rules for rounding, units and shortfall wording recorded | §8 |
 | C14 | v0.3.3 (T07): R5 result states defined (`complete`, `partial`, `refused`, `empty`) | §8 |
+| C15 | v0.3.4 (T08): R6a applies to `outcome` metrics; R6b treats a milestone completed after the snapshot as incomplete at the snapshot; `evaluateTriggers` raises no alerts for periods without project detail | §8 |
 
 ---
 
@@ -312,10 +313,12 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 | R3 Target attainment | `attainment(value, target, direction)` | `value / target × 100` only for comparable higher-is-better measures with target > 0. Otherwise returns `null`, shown as "Not available". | SOL exports **64%**; portfolio **82%** |
 | R4 Shortfall | `shortfall(value, target)` | `target − value`. Positive is a shortfall, negative an exceedance, `null` if either input is null. | **0.18 MtCO₂e/yr below** |
 | R5 Aggregation | `aggregateEmissions(observations)` | Adds values only when unit, time basis, scope and attribution all match. Leaves out `enabling_excluded` projects (so they're not double-counted) and flags missing contributors as *partial*. Result state: `complete`, `partial` (some counted projects have no value; never treated as zero), `refused` (mixed unit, time basis, period or unknown project; nothing summed, reason given) or `empty` (no values, e.g. Q1–Q3). | 0.32 + 0.30 + 0.20 = 0.82 (GRID excluded, shown as dependency) |
-| R6a Outcome trigger | `outcomeBelowThreshold(obs, 0.9)` | Fires when attainment is **strictly < 90%**, target > 0 and the measure is comparable. Exactly 90% does not fire. | SOL fires (64%) |
-| R6b Overdue trigger | `criticalMilestoneOverdue(ms, asOfDate, 90)` | Fires for an incomplete critical milestone **more than** 90 days past `plannedDate`, measured from the **period snapshot date**, not today's date. Exactly 90 days does not fire. | GRID fires (95 days) |
+| R6a Outcome trigger | `outcomeBelowThreshold(obs, 0.9)` | For `outcome` metrics only. Fires when attainment is **strictly < 90%**, target > 0 and the measure is comparable. Exactly 90% does not fire (compared as a ratio, so 90/100 is exactly 0.9). | SOL fires (64%) |
+| R6b Overdue trigger | `criticalMilestoneOverdue(ms, asOfDate, 90)` | Fires for an incomplete critical milestone **more than** 90 days past `plannedDate`, measured from the **period snapshot date**, not today's date. Exactly 90 days does not fire. A milestone completed after the snapshot counts as incomplete at the snapshot. | GRID fires (95 days) |
 | R6c Grouping and check | `groupAlerts(alerts)` + `checkIntervention(intervention, groups)` | Groups fired alerts into one entry per project and trigger code (repeats merge). The groups are **only used to check** the seeded interventions: each seeded record gets a rule check ("Rule check confirms trigger" or a validation note if it doesn't match). The app never creates, edits or removes an intervention (P5). | 2 groups, matching seeded `INT-SOL` and `INT-GRID`; both confirmed |
 | R7 Evidence state | `evidenceState(obs, asOfDate)` | `missing` / `stale` / `unvalidated` / `ok`. Missing or stale evidence produces a *validation note*, never a performance judgement. | All Q4 evidence: synthetic, `unvalidated` |
+
+`evaluateTriggers(period, observations, milestones)` runs R6a and R6b for one period and returns alerts; for a period without project detail it returns none (P2).
 
 **Portfolio headline:** the 82% result is a **summary warning**, not a third intervention.
 
