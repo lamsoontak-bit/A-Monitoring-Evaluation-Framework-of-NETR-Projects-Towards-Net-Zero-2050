@@ -61,7 +61,7 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 **Scope:** `types.ts` and `schemas.ts` for all 7 record types and every enum in §6.1, including `TriggerCode`, `OutcomeStatus.not_applicable`, `timeBasis`, `emissionsTreatment`, `hasProjectDetail`, `statusLabel`, and `provenance: 'synthetic'` on every record.
 **Acceptance:**
 - [ ] Schemas mirror the types (a type test fails if they drift)
-- [ ] Nullable fields are exactly those §6.2 marks nullable; `null` is accepted, `undefined` and `0`-as-missing are not
+- [ ] Nullable fields are exactly those §6.2 lists; `null` is accepted, a missing key (`undefined`) is not. Zero stays a valid number: the seed writes missing values as `null` (T04) and R3 handles a zero target (T06)
 - [ ] Period IDs must match `^\d{4}-Q[1-4]$`
 
 ### T04 · Synthetic seed (7 JSON files)

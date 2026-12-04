@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.2.1 (4 Dec 2026). Supersedes v0.1.
+**Status:** v0.2.2 (4 Dec 2026). Supersedes v0.1.
 **Source of requirements:** *NETR Policy Outcomes Dashboard | MVP Build Brief*
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -28,6 +28,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C7 | D1, D3, D4 recorded as decided; D7–D8 added | §18 |
 | C8 | Traceability and change-control rules added | §19 |
 | C9 | v0.2.1 (T02): CI split in two. Playwright can only run against a Vercel preview after Vercel has built it, so it also runs against the local build in the main pipeline | §15 |
+| C10 | v0.2.2 (T03): nullable fields listed explicitly; `statusLabel` covers all three statuses; ID format and strict schemas recorded | §6.2 |
 
 ---
 
@@ -199,6 +200,14 @@ type TriggerCode    = 'OUTCOME_BELOW_90' | 'CRITICAL_MILESTONE_OVERDUE_90';
 | `Intervention` | `id`, `projectId`, `periodId`, `triggerCode`, `evidenceIds`, `reason`, `proposedAction`, `actionOwnerRole`, `decisionAuthorityRole`, `dueDate`, `status`, `followUpEvidenceNeeded`, *`statusLabel`* (`Open / proposed`) |
 
 Every record of every type also carries `provenance: "synthetic"` (§16), so the field is not repeated in the rows above.
+
+**Field rules (enforced by the Zod schemas):**
+
+- **Nullable fields** (missing is written as `null`, never omitted and never `0`): `Milestone.completedDate`, `MetricObservation.value`, `MetricObservation.target`, `MetricObservation.baselineRef`, `PortfolioTrendPoint.value`, `PortfolioTrendPoint.target`. Every other field is required and non-null.
+- **`statusLabel`** must match `status`: `open` → "Open / proposed", `in_review` → "In review", `closed` → "Closed".
+- **IDs** use letters, digits and hyphens only (no `/`), so they are safe in the URL hash (§7). Period IDs match `YYYY-Qn`; dates are real calendar dates as `YYYY-MM-DD`.
+- **Strict records:** unknown keys are rejected, so a typo in a seed file fails validation.
+- An intervention cites at least one evidence ID.
 
 ### 6.3 Entity relationships
 
