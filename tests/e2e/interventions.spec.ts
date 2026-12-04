@@ -20,3 +20,8 @@ test('the view offers no buttons or form controls besides the period selector', 
   await page.goto('/#interventions/2026-Q4');
   await expect(page.locator('main button, main input, main select, main textarea, main form')).toHaveCount(0);
 });
+
+test('the review note says nothing is sent, approved or assigned automatically', async ({ page }) => {
+  await page.goto('/#interventions/2026-Q4');
+  await expect(page.getByText('Nothing here is sent, approved or assigned automatically.')).toBeVisible();
+});
