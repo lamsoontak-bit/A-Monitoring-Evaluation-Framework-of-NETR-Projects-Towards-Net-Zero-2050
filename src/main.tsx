@@ -12,6 +12,7 @@ import '@fontsource/space-grotesk/700.css';
 import './styles/tokens.css';
 
 import { App } from './App';
+import { AppStateProvider } from './state/AppState';
 
 const root = document.getElementById('root');
 if (!root) {
@@ -20,6 +21,8 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <AppStateProvider>
+      <App />
+    </AppStateProvider>
   </StrictMode>,
 );
