@@ -1,0 +1,38 @@
+[
+  {
+    "id": "INT-SOL",
+    "projectId": "SOL",
+    "periodId": "2026-Q4",
+    "triggerCode": "OUTCOME_BELOW_90",
+    "evidenceIds": [
+      "SOL-Q4-EXP"
+    ],
+    "reason": "Solar exports reached 64% of the quarterly target while installation was on schedule; a grid access constraint is flagged.",
+    "proposedAction": "Confirm the grid constraint with the operator, agree a recovery action, and review next-period exports.",
+    "actionOwnerRole": "Project lead, working with grid operator",
+    "decisionAuthorityRole": "Policy review lead (demo role)",
+    "dueDate": "2027-01-15",
+    "status": "open",
+    "followUpEvidenceNeeded": "Operator confirmation of available export capacity, an agreed recovery date, and 2027 Q1 metered exports compared with target.",
+    "statusLabel": "Open / proposed",
+    "provenance": "synthetic"
+  },
+  {
+    "id": "INT-GRID",
+    "projectId": "GRID",
+    "periodId": "2026-Q4",
+    "triggerCode": "CRITICAL_MILESTONE_OVERDUE_90",
+    "evidenceIds": [
+      "GRID-M3"
+    ],
+    "reason": "The critical Solar feeder connection milestone is 95 days overdue at the reporting snapshot; dependent connections are at risk.",
+    "proposedAction": "Escalate the works bottleneck and confirm revised dates and affected connections.",
+    "actionOwnerRole": "Grid delivery lead",
+    "decisionAuthorityRole": "Policy review lead (demo role)",
+    "dueDate": "2027-01-15",
+    "status": "open",
+    "followUpEvidenceNeeded": "A revised, dated works schedule and a list of affected connections, checked against completion records at the next snapshot.",
+    "statusLabel": "Open / proposed",
+    "provenance": "synthetic"
+  }
+]

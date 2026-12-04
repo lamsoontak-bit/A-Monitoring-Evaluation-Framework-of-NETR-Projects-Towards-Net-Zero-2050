@@ -1,3 +1,7 @@
+> **Archived draft (superseded 4 Dec 2026).** This first brief scoped 3 energy-efficiency initiatives, one period and one indicator. The build follows [Architecture v0.3](../Architecture.md) instead: 4 projects across 2026 Q1–Q4. This brief's key case, an initiative with no reported result shown as "Not assessable", is carried forward as GRID's missing outcome value (`null`, shown as "Not available", never zero). Kept for the record only; do not build from it.
+
+---
+
 Your capstone asks whether NETR initiatives are collectively contributing enough to Malaysia’s Net Zero 2050 pathway. **The MVP demonstrates one step toward answering that question: can a policy officer tell whether an initiative is delivering its intended outcome, rather than just progressing on schedule?**
 
 # NETR Monitoring Dashboard MVP

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SOL-M1",
+    "projectId": "SOL",
+    "name": "Site works complete",
+    "plannedDate": "2026-06-15",
+    "completedDate": "2026-06-10",
+    "critical": false,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "SOL-M2",
+    "projectId": "SOL",
+    "name": "Panels installed",
+    "plannedDate": "2026-09-30",
+    "completedDate": "2026-09-26",
+    "critical": true,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "SOL-M3",
+    "projectId": "SOL",
+    "name": "Commissioning",
+    "plannedDate": "2026-10-31",
+    "completedDate": "2026-10-31",
+    "critical": true,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "EFF-M1",
+    "projectId": "EFF",
+    "name": "20 sites upgraded",
+    "plannedDate": "2026-11-30",
+    "completedDate": "2026-11-21",
+    "critical": true,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "GRID-M1",
+    "projectId": "GRID",
+    "name": "Substation upgrade",
+    "plannedDate": "2026-06-30",
+    "completedDate": "2026-06-28",
+    "critical": false,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "GRID-M2",
+    "projectId": "GRID",
+    "name": "Line reinforcement",
+    "plannedDate": "2026-08-31",
+    "completedDate": "2026-09-02",
+    "critical": false,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "GRID-M3",
+    "projectId": "GRID",
+    "name": "Solar feeder connection",
+    "plannedDate": "2026-09-27",
+    "completedDate": null,
+    "critical": true,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "BIO-M1",
+    "projectId": "BIO",
+    "name": "10 MW commissioned",
+    "plannedDate": "2026-10-31",
+    "completedDate": "2026-10-22",
+    "critical": true,
+    "provenance": "synthetic"
+  }
+]

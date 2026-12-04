@@ -1,0 +1,48 @@
+[
+  {
+    "projectId": "SOL",
+    "periodId": "2026-Q4",
+    "scheduleStatus": "on_schedule",
+    "physicalOutputSummary": "100 MW installed",
+    "primaryOutcomeMetricId": "SOL-Q4-EXP",
+    "outcomeStatus": "below_target",
+    "riskSummary": "Grid access constraint. Exports are limited by available grid capacity, not by the installed plant.",
+    "dependencyProjectIds": [
+      "GRID"
+    ],
+    "provenance": "synthetic"
+  },
+  {
+    "projectId": "EFF",
+    "periodId": "2026-Q4",
+    "scheduleStatus": "on_schedule",
+    "physicalOutputSummary": "20 sites upgraded",
+    "primaryOutcomeMetricId": "EFF-Q4-SAV",
+    "outcomeStatus": "meets_target",
+    "riskSummary": "No material risk recorded.",
+    "dependencyProjectIds": [],
+    "provenance": "synthetic"
+  },
+  {
+    "projectId": "GRID",
+    "periodId": "2026-Q4",
+    "scheduleStatus": "delayed",
+    "physicalOutputSummary": "2 of 3 works complete",
+    "primaryOutcomeMetricId": "GRID-Q4-CAP",
+    "outcomeStatus": "at_risk",
+    "riskSummary": "Works bottleneck. Revised completion date not yet confirmed. Affected connections need to be listed before the next review.",
+    "dependencyProjectIds": [],
+    "provenance": "synthetic"
+  },
+  {
+    "projectId": "BIO",
+    "periodId": "2026-Q4",
+    "scheduleStatus": "on_schedule",
+    "physicalOutputSummary": "10 MW commissioned",
+    "primaryOutcomeMetricId": "BIO-Q4-GEN",
+    "outcomeStatus": "meets_target",
+    "riskSummary": "Feedstock supply contract renews in 2027 (qualitative note on energy security).",
+    "dependencyProjectIds": [],
+    "provenance": "synthetic"
+  }
+]

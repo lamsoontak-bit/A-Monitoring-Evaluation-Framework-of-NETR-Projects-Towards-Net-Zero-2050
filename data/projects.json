@@ -1,0 +1,42 @@
+[
+  {
+    "id": "SOL",
+    "name": "Solar Pilot",
+    "lever": "Solar",
+    "region": "Demo region A",
+    "ownerRole": "Project lead (demo role)",
+    "description": "Utility-scale solar farm exporting electricity to the grid.",
+    "emissionsTreatment": "counted",
+    "provenance": "synthetic"
+  },
+  {
+    "id": "EFF",
+    "name": "Efficiency Pilot",
+    "lever": "Efficiency",
+    "region": "Demo region B",
+    "ownerRole": "Programme manager (demo role)",
+    "description": "Lighting, cooling and controls upgrades across 20 public sites.",
+    "emissionsTreatment": "counted",
+    "provenance": "synthetic"
+  },
+  {
+    "id": "GRID",
+    "name": "Grid Upgrade Pilot",
+    "lever": "Grid (enabling)",
+    "region": "Demo region A",
+    "ownerRole": "Grid delivery lead (demo role)",
+    "description": "Three substation and line works that release connection capacity for new generation, including the Solar Pilot.",
+    "emissionsTreatment": "enabling_excluded",
+    "provenance": "synthetic"
+  },
+  {
+    "id": "BIO",
+    "name": "Bioenergy Pilot",
+    "lever": "Bioenergy",
+    "region": "Demo region C",
+    "ownerRole": "Project lead (demo role)",
+    "description": "Plant using agricultural residues to generate electricity for the grid.",
+    "emissionsTreatment": "counted",
+    "provenance": "synthetic"
+  }
+]
