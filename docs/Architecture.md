@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.3.8 (4 Dec 2026). Supersedes v0.1–v0.3.7.
+**Status:** v0.3.9 (4 Dec 2026). Supersedes v0.1–v0.3.8.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -39,6 +39,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C17 | v0.3.6 (T10): selector shapes recorded (`Available<T>`); intervention card titles come from the trigger code; overview summary warning shown with project alerts only; Checkpoint 1 recorded in `docs/checkpoints/` | §8, §9 |
 | C18 | v0.3.7 (T11): routing rules in pure `state/routing.ts`; projects stay selectable in every period (they exist in all), interventions only in their own period; navigation pushes history, invalid hashes replace it | §5, §7 |
 | C19 | v0.3.8 (T12): design tokens recorded; `AppLayout` added (skip link, banner, header, footer); badge icon and tone mapping fixed; the skip link moves focus without touching the hash | §10, §12 |
+| C20 | v0.3.9 (T13): breakdown contributions carry their own target and shortfall text from the selector; the trend chart leaves missing values out of its lines (never drawn at zero) | §9.1, §10 |
 
 ---
 
@@ -386,7 +387,7 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 | `KpiCard` | Value, unit, comparison, result-type tag, optional link |
 | `ValueOrState` | Shows a value, or one of **Not available** / **Not applicable** / **Unknown** / **Missing evidence**, each with different styling and wording |
 | `EvidencePanel` | Source, result type, as-of date, unit, method note, confidence, validation status, owner |
-| `TrendChart` + `TrendTable` | Accessible chart and its data table (toggle or `<details>`) |
+| `TrendChart` + `TrendTable` | Accessible chart and its data table (`<details>`). The chart is labelled by its text summary; a missing value is left out of the lines, never drawn at zero |
 | `MilestoneList` | Planned vs completed; overdue days computed against the snapshot date |
 | `EmissionsBreakdown` | Contribution bar per counted project plus gap, with the exclusion note for enabling projects (§9.1) |
 | `ViewNav` | Tabs in the header on wide screens; bottom bar below 600 px (§12). Plain hash links, so Back works |

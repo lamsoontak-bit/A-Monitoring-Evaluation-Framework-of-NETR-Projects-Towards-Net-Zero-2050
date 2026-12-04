@@ -172,7 +172,15 @@ export interface OverviewViewModel {
   summaryWarning: string | null;
   breakdown: Available<{
     state: 'complete' | 'partial';
-    contributions: (ProjectRef & { value: number; valueText: string; target: number | null; meetsTarget: boolean })[];
+    contributions: (ProjectRef & {
+      value: number;
+      valueText: string;
+      target: number | null;
+      targetText: string;
+      /** e.g. "0.18 below", "on target" (R4 wording). */
+      shortfallText: string;
+      meetsTarget: boolean;
+    })[];
     gap: number | null;
     gapText: string;
     totalText: string;
@@ -262,6 +270,8 @@ export function selectOverview(seed: IndexedSeed, periodId: PeriodId): OverviewV
                     value: c.value,
                     valueText: formatNumber(c.value, decimalsFor(agg.unit)),
                     target: c.target,
+                    targetText: c.target === null ? STATE_TEXT.notAvailable : formatNumber(c.target, decimalsFor(agg.unit)),
+                    shortfallText: formatShortfall(shortfall(c.value, c.target), decimalsFor(agg.unit)),
                     meetsTarget: c.target !== null && c.value >= c.target,
                   },
                 ]
