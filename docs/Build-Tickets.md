@@ -32,7 +32,7 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 
 **Order:** T01 → (T02, T03, T12 in parallel) → T04 → T05 → (T06–T09, T11, T13 in parallel) → T10 → (T14–T16) → (T17, T18) → T19.
 **Coverage checkpoints (Arch §19):** after T10 ([Checkpoint 1: pass](checkpoints/checkpoint-1.md)), after T16 ([Checkpoint 2: pass](checkpoints/checkpoint-2.md)), before T19.
-**Progress (4 Dec 2026):** T01–T10 built and merged (PRs #1–#11). T11–T16 built (PRs #21–#26, stacked, awaiting merge). T02 still needs repo settings (branch rule on `main`) and decision D2.
+**Progress (4 Dec 2026):** T01–T16 built and merged to `main` (PRs #1–#11, #21–#26) and deployed to production on Vercel. Remaining: T17–T19. T02 still needs repo settings (branch rule on `main`) and decision D2.
 
 ---
 
