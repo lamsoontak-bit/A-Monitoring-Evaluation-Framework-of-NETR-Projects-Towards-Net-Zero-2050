@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.3.7 (4 Dec 2026). Supersedes v0.1–v0.3.6.
+**Status:** v0.3.8 (4 Dec 2026). Supersedes v0.1–v0.3.7.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -38,6 +38,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C16 | v0.3.5 (T09): R7 lives in `evidence.ts`; stale defined (marked stale, or dated more than 92 days before the snapshot); a missing value with a present record is not missing evidence | §5, §8 |
 | C17 | v0.3.6 (T10): selector shapes recorded (`Available<T>`); intervention card titles come from the trigger code; overview summary warning shown with project alerts only; Checkpoint 1 recorded in `docs/checkpoints/` | §8, §9 |
 | C18 | v0.3.7 (T11): routing rules in pure `state/routing.ts`; projects stay selectable in every period (they exist in all), interventions only in their own period; navigation pushes history, invalid hashes replace it | §5, §7 |
+| C19 | v0.3.8 (T12): design tokens recorded; `AppLayout` added (skip link, banner, header, footer); badge icon and tone mapping fixed; the skip link moves focus without touching the hash | §10, §12 |
 
 ---
 
@@ -388,7 +389,8 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 | `TrendChart` + `TrendTable` | Accessible chart and its data table (toggle or `<details>`) |
 | `MilestoneList` | Planned vs completed; overdue days computed against the snapshot date |
 | `EmissionsBreakdown` | Contribution bar per counted project plus gap, with the exclusion note for enabling projects (§9.1) |
-| `ViewNav` | Tabs in the header on wide screens; bottom bar below 600 px (§12) |
+| `ViewNav` | Tabs in the header on wide screens; bottom bar below 600 px (§12). Plain hash links, so Back works |
+| `AppLayout` | Skip link, banner, navy header (brand, period control, view tabs), main region, footer with provenance, method caveat and build SHA |
 
 ---
 
@@ -407,7 +409,9 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 
 ## 12. Visual design and accessibility
 
-- **Palette:** navy (structure, headers), teal (on-track and estimate series), amber (warnings, below-target). Red is used only for *delayed*/*overdue*, and always together with text.
+- **Palette:** navy (structure, headers), teal (on-track and estimate series), amber (warnings, below-target). Red is used only for *delayed*/*overdue*, and always together with text. Values from the design canvas: navy `#0b2545`, ink `#13203a`, muted `#4a5876`, teal `#0e7c7b`, amber text `#8a4b00` on `#fdf1d8`, red text `#9b2318` on `#fde8e6`.
+- **Status badges:** schedule ✓ On schedule (teal) · △ At risk (amber) · ! Delayed (red) · ? Unknown (grey); outcome ✓ Meets target (teal) · ↓ Below target (amber) · △ At risk (amber) · ? Unknown · – Not applicable (grey); intervention ● Open / proposed (amber). The icon is decorative (`aria-hidden`); the text carries the meaning.
+- **Skip link:** moves focus to the main region without changing the URL hash (the hash belongs to the router).
 - **Tokens** in `styles/tokens.css`: colour, spacing, type scale and focus ring. Light theme only (D4).
 - **Accessibility target:** WCAG 2.2 AA.
   - Status never shown by colour alone (badge text + icon shape)

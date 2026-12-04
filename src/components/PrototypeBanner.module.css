@@ -1,0 +1,11 @@
+.banner {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  background: var(--banner-bg);
+  color: var(--banner-fg);
+  border-bottom: 1px solid var(--banner-border);
+  font-size: var(--text-sm);
+}
+.detail {
+  font-weight: 400;
+}

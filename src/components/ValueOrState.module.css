@@ -1,0 +1,18 @@
+.state {
+  font-style: italic;
+  color: var(--na-fg);
+}
+.not_available {
+  /* default */
+}
+.not_applicable {
+  font-style: normal;
+  font-weight: 600;
+}
+.unknown {
+  text-decoration: underline dotted;
+}
+.missing_evidence {
+  font-style: normal;
+  color: var(--warn-fg);
+}
