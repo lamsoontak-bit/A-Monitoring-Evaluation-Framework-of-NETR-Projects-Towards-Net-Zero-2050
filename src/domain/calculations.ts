@@ -1,7 +1,6 @@
 // Calculation rules R1–R4 (Architecture §8). Pure functions at full precision:
 // nothing here rounds. Rounding and wording live only in format.ts.
-// R5 (aggregation) is added in T07.
-import type { Direction, ProjectSnapshot } from './types';
+import type { Direction, MetricObservation, PeriodId, Project, ProjectSnapshot, TimeBasis } from './types';
 
 // ---------- R1 On schedule ----------
 
@@ -85,4 +84,97 @@ export function shortfall(value: number | null, target: number | null): number |
   if (value === null || target === null) return null;
   if (!Number.isFinite(value) || !Number.isFinite(target)) return null;
   return target - value;
+}
+
+// ---------- R5 Aggregation ----------
+
+export interface EmissionsContribution {
+  projectId: string;
+  value: number;
+  target: number | null;
+}
+
+export type EmissionsAggregate =
+  | {
+      /** `complete`: every counted project contributed. `partial`: some are missing. */
+      state: 'complete' | 'partial';
+      total: number;
+      /** Sum of targets, or null if any contributor has no target. */
+      target: number | null;
+      unit: string;
+      timeBasis: TimeBasis;
+      periodId: PeriodId;
+      contributions: EmissionsContribution[];
+      /** Enabling projects left out so their benefit is not counted twice. */
+      excluded: string[];
+      /** Counted projects with no emissions observation or a null value. */
+      missing: string[];
+    }
+  | {
+      /** Inputs can't be added up: nothing is summed. */
+      state: 'refused';
+      total: null;
+      reason: string;
+      excluded: string[];
+      missing: string[];
+    }
+  | {
+      /** No counted project has an emissions value. */
+      state: 'empty';
+      total: null;
+      excluded: string[];
+      missing: string[];
+    };
+
+/**
+ * R5: adds emissions estimates only when unit, time basis, period (scope) and attribution all
+ * match. Leaves out `enabling_excluded` projects, and flags counted projects with no value as
+ * missing (result `partial`). Pass the observations of one period; other metric types are ignored.
+ */
+export function aggregateEmissions(
+  observations: readonly MetricObservation[],
+  projects: readonly Project[],
+): EmissionsAggregate {
+  const byId = new Map(projects.map((p) => [p.id, p]));
+  const emissions = observations.filter((o) => o.metricType === 'emissions');
+
+  const excluded = projects.filter((p) => p.emissionsTreatment === 'enabling_excluded').map((p) => p.id);
+  const unattributed = emissions.filter((o) => !byId.has(o.projectId)).map((o) => o.id);
+  const included = emissions.filter((o) => byId.get(o.projectId)?.emissionsTreatment === 'counted');
+  const withValue = included.filter((o): o is MetricObservation & { value: number } => o.value !== null);
+
+  const counted = projects.filter((p) => p.emissionsTreatment === 'counted').map((p) => p.id);
+  const contributing = new Set(withValue.map((o) => o.projectId));
+  const missing = counted.filter((id) => !contributing.has(id));
+
+  const refuse = (reason: string): EmissionsAggregate => ({ state: 'refused', total: null, reason, excluded, missing });
+  if (unattributed.length > 0) return refuse(`No matching project for ${unattributed.join(', ')}`);
+
+  const distinct = <K extends keyof MetricObservation>(key: K) => [...new Set(withValue.map((o) => o[key]))];
+  const units = distinct('unit');
+  const bases = distinct('timeBasis');
+  const periods = distinct('periodId');
+  if (units.length > 1) return refuse(`Mixed units (${units.join(', ')}); values are not added`);
+  if (bases.length > 1) return refuse(`Mixed time bases (${bases.join(', ')}); values are not added`);
+  if (periods.length > 1) return refuse(`Mixed periods (${periods.join(', ')}); values are not added`);
+  if (new Set(withValue.map((o) => o.projectId)).size !== withValue.length) {
+    return refuse('More than one emissions value for a project; values are not added');
+  }
+
+  const first = withValue[0];
+  if (!first) return { state: 'empty', total: null, excluded, missing };
+
+  const contributions = withValue.map((o) => ({ projectId: o.projectId, value: o.value, target: o.target }));
+  const targets = contributions.map((c) => c.target);
+  return {
+    state: missing.length > 0 ? 'partial' : 'complete',
+    total: contributions.reduce((sum, c) => sum + c.value, 0),
+    target: targets.every((x): x is number => x !== null) ? targets.reduce((a, b) => a + b, 0) : null,
+    unit: first.unit,
+    timeBasis: first.timeBasis,
+    periodId: first.periodId,
+    contributions,
+    excluded,
+    missing,
+  };
 }
