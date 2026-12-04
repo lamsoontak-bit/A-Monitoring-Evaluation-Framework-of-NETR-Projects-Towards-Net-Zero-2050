@@ -69,9 +69,21 @@ test.describe('phone (below 600 px)', () => {
     await expect(page).toHaveURL(/#interventions\/2026-Q1$/);
   });
 
-  test('no horizontal page scroll at 375 px', async ({ page }) => {
-    await page.goto('/#overview/2026-Q4');
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
-  });
+  for (const hash of ['#overview/2026-Q4', '#overview/2026-Q2', '#projects/2026-Q4', '#interventions/2026-Q4']) {
+    test(`no horizontal page scroll at 375 px: ${hash}`, async ({ page }) => {
+      await page.goto(`/${hash}`);
+      await page.evaluate(() => document.fonts.ready);
+      // Name any element that sticks out, so a failure says what to fix.
+      const offenders = await page.evaluate(() =>
+        [...document.querySelectorAll('body *')]
+          .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 0.5)
+          .filter((el) => !el.closest('[hidden], details:not([open]) > :not(summary)'))
+          .map((el) => `${el.tagName.toLowerCase()}.${String(el.className)} → ${Math.round(el.getBoundingClientRect().right)}`)
+          .slice(0, 8),
+      );
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(offenders, offenders.join('\n')).toEqual([]);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
 });

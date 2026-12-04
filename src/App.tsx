@@ -1,14 +1,14 @@
 // App shell (Architecture §9.4, §10): layout, period control and view navigation, driven by
-// the single app state. The three views are filled in by T14–T16.
+// the single app state. Each view receives its view-model from the selectors (§5).
 import { AppLayout } from './components/AppLayout';
 import { PeriodSelector } from './components/PeriodSelector';
 import { ScopeLabel } from './components/ScopeLabel';
-import { VIEW_LABELS, ViewNav } from './components/ViewNav';
+import { ViewNav } from './components/ViewNav';
 import { selectInterventions, selectOverview } from './domain/selectors';
 import { useAppState } from './state/AppState';
+import { PortfolioOverview } from './views/PortfolioOverview/PortfolioOverview';
 
-const VIEW_TITLES = {
-  overview: 'Portfolio overview',
+const PENDING_TITLES = {
   projects: 'Project performance',
   interventions: 'Policy interventions',
 } as const;
@@ -16,7 +16,7 @@ const VIEW_TITLES = {
 export function App() {
   const { state, dispatch, seed } = useAppState();
   const overview = selectOverview(seed, state.periodId);
-  const interventions = selectInterventions(seed, state.periodId, null);
+  const interventions = selectInterventions(seed, state.periodId, state.selectedInterventionId);
   const openCount = interventions.counts.state === 'value' ? interventions.counts.value.open : null;
 
   return (
@@ -30,11 +30,14 @@ export function App() {
       }
       nav={<ViewNav current={state.view} periodId={state.periodId} openCount={openCount} />}
     >
-      <ScopeLabel period={overview.period} />
-      <h1>{VIEW_TITLES[state.view]}</h1>
-      <p>
-        {VIEW_LABELS[state.view]} view for {overview.period.label}. Content is added in later build tickets.
-      </p>
+      {state.view === 'overview' ? (
+        <PortfolioOverview vm={overview} />
+      ) : (
+        <>
+          <ScopeLabel period={overview.period} />
+          <h1>{PENDING_TITLES[state.view]}</h1>
+        </>
+      )}
     </AppLayout>
   );
 }

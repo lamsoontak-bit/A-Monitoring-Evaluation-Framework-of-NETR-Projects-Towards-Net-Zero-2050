@@ -1,0 +1,103 @@
+.view {
+  display: grid;
+  /* minmax(0, 1fr): children may not widen the column past the viewport. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+.view > * {
+  margin: 0;
+}
+.title {
+  font-size: var(--text-md);
+  font-family: var(--font-body);
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: calc(-1 * var(--space-4));
+}
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 36ch;
+  margin-top: calc(-1 * var(--space-3)) !important;
+}
+.coverage {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--warn-accent);
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.coverage p {
+  margin: 0 0 var(--space-2);
+}
+.latest {
+  font-weight: 600;
+  display: inline-flex;
+  min-height: var(--touch-target);
+  align-items: center;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-3);
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+@media (max-width: 899px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.attention {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.panelTitle {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-3);
+}
+.alerts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.alert {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.alert:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.alert p {
+  margin: 0 0 var(--space-1);
+}
+.alertName {
+  font-weight: 700;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.alertText {
+  font-size: var(--text-sm);
+}
+.alertLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-weight: 600;
+}
+.summary .alertName {
+  color: var(--warn-fg);
+}
