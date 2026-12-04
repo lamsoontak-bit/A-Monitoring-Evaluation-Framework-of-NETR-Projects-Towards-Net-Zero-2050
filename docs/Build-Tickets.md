@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Build Tickets
 
-**Built from:** Architecture (top source document; current version v0.4). Each ticket cites the section it implements; acceptance criteria are taken from the architecture's own tables.
+**Built from:** Architecture (top source document; current version v0.5). Each ticket cites the section it implements; acceptance criteria are taken from the architecture's own tables.
 **Visual spec:** design canvas "NETR Dashboard Screens", artboards 1–6 plus the shared header.
 **Rule:** if a ticket shows the architecture is wrong, update the architecture in the same PR (Architecture §19). Do not build from the superseded HTML prototype.
 
@@ -31,8 +31,8 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 | T19 | Docs, walkthrough and production release | 13, 15 | – | T02, T17, T18; D2, D6 | S |
 
 **Order:** T01 → (T02, T03, T12 in parallel) → T04 → T05 → (T06–T09, T11, T13 in parallel) → T10 → (T14–T16) → (T17, T18) → T19.
-**Coverage checkpoints (Arch §19):** after T10 ([Checkpoint 1: pass](checkpoints/checkpoint-1.md)), after T16 ([Checkpoint 2: pass](checkpoints/checkpoint-2.md)), before T19.
-**Progress (4 Dec 2026):** T01–T10 built and merged (PRs #1–#11). T11–T16 built (PRs #21–#26, stacked, awaiting merge). T02 still needs repo settings (branch rule on `main`) and decision D2.
+**Coverage checkpoints (Arch §19):** after T10 ([Checkpoint 1: pass](checkpoints/checkpoint-1.md)), after T16 ([Checkpoint 2: pass](checkpoints/checkpoint-2.md)), before T19 ([Checkpoint 3: pass](checkpoints/checkpoint-3.md)).
+**Progress (4 Dec 2026):** T01–T19 built, merged to `main` (last: PRs #29–#31) and deployed to the access-restricted production URL. Still open: the walkthrough session with a representative user (D6), and the branch rule on `main` (a repo setting only the owner can change).
 
 ---
 
@@ -53,7 +53,7 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 - [ ] Pipeline runs install → `tsc --noEmit` → lint → seed validation + unit → Playwright against preview → `vite build`, and blocks merge on failure
 - [x] Each PR shows a preview URL
 - [x] PR template asks: which section, did the architecture change, do §8 expected values and the §13 checklist still pass
-- [ ] Production URL access-restricted per **D2** (open decision; this step only, does not block other tickets)
+- [x] Production URL access-restricted per **D2** (decided: Vercel Authentication, team members only)
 
 ## Data
 
@@ -189,27 +189,28 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 ### T17 · End-to-end and accessibility tests
 **Implements:** §13, §14 · **Size:** L · **Depends on:** T14–T16
 **Acceptance:**
-- [ ] `hero-demo.spec` follows §14 steps 1–5 exactly
-- [ ] `overview.q4.spec`, `period-switch.spec` (no Q4 project data in Q1–Q3), banner test
-- [ ] Keyboard-only run of the hero demo
-- [ ] axe-core: zero serious/critical issues on all three views
-- [ ] Every row of the §13 acceptance mapping has a passing test
+- [x] `hero-demo.spec` follows §14 steps 1–5 exactly
+- [x] `overview.q4.spec`, `period-switch.spec` (no Q4 project data in Q1–Q3), banner test
+- [x] Keyboard-only run of the hero demo
+- [x] axe-core: zero serious/critical issues on all three views
+- [x] Every row of the §13 acceptance mapping has a passing test
 
 ### T18 · Responsive and contrast pass
 **Implements:** §12 · **Size:** M · **Depends on:** T14–T16 · **Artboard:** 6
 **Acceptance:**
-- [ ] Usable at 360 px; tables stack into cards below 600 px; no horizontal page scroll
-- [ ] Touch targets ≥ 44 px; visible focus ring everywhere
-- [ ] Contrast passes WCAG 2.2 AA
+- [x] Usable at 360 px; tables stack into cards below 600 px; no horizontal page scroll
+- [x] Touch targets ≥ 44 px; visible focus ring everywhere
+- [x] Contrast passes WCAG 2.2 AA
 
 ### T19 · Docs, walkthrough and production release
 **Implements:** §13, §15 · **Size:** S · **Depends on:** T02, T17, T18; decisions D2, D6
 **Acceptance:**
-- [ ] README: run, test, deploy, data rule
-- [ ] Demo script matches §14
-- [ ] Walkthrough notes template in `docs/`; session with the representative user (D6)
-- [ ] **Checkpoint 3:** final §19 coverage check passes
-- [ ] Merge to `main` deploys to the access-restricted production URL (D2)
+- [x] README: run, test, deploy, data rule
+- [x] Demo script matches §14 (`docs/demo-script.md`)
+- [x] Walkthrough notes template in `docs/walkthrough/`
+- [ ] Session with the representative user (D6, open)
+- [x] **Checkpoint 3:** final §19 coverage check passes
+- [x] Merge to `main` deploys to the access-restricted production URL (D2)
 
 ---
 
