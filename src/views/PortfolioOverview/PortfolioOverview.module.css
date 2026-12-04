@@ -1,5 +1,7 @@
 .view {
   display: grid;
+  /* minmax(0, 1fr): children may not widen the column past the viewport. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 .view > * {
