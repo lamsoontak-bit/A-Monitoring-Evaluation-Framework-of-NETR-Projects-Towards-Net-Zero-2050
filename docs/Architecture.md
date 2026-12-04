@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.3.1 (4 Dec 2026). Supersedes v0.1–v0.3.
+**Status:** v0.3.2 (4 Dec 2026). Supersedes v0.1–v0.3.1.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -32,6 +32,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C10 | v0.2.2 (T03): nullable fields listed explicitly; `statusLabel` covers all three statuses; ID format and strict schemas recorded | §6.2 |
 | C11 | v0.3 (T04): this document becomes the top source; draft brief archived; brief references restated here; primary user recorded; seed details for EFF/BIO milestones and the GRID works observation added | header, §1, §4, §5, §6, §13 |
 | C12 | v0.3.1 (T05): `bundledSeed.ts` added as today's seed source; integrity rules listed; `vite build` fails on an invalid seed | §5, §13, §17 |
+| C13 | v0.3.2 (T06): R1 scope is a list of project IDs; display rules for rounding, units and shortfall wording recorded | §8 |
 
 ---
 
@@ -305,7 +306,7 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 
 | Rule | Function | Behaviour | Q4 expected |
 |---|---|---|---|
-| R1 On schedule | `countOnSchedule(snapshots, scope)` | Counts `on_schedule` in the selected scope. Returns `{count, total, missing}`. If snapshots are missing it reports partial coverage and never infers a status. | **3 of 4** |
+| R1 On schedule | `countOnSchedule(snapshots, scope)` | `scope` is the list of project IDs in view. Counts `on_schedule` in that scope. Returns `{count, total, missing}`. If snapshots are missing it reports partial coverage and never infers a status. | **3 of 4** |
 | R2 Outcome gaps/risks | `countOutcomeIssues(snapshots)` | Distinct projects with `below_target` **or** `at_risk`, returned as separate lists. Never derived from schedule. | **2 of 4** (SOL below, GRID at risk) |
 | R3 Target attainment | `attainment(value, target, direction)` | `value / target × 100` only for comparable higher-is-better measures with target > 0. Otherwise returns `null`, shown as "Not available". | SOL exports **64%**; portfolio **82%** |
 | R4 Shortfall | `shortfall(value, target)` | `target − value`. Positive is a shortfall, negative an exceedance, `null` if either input is null. | **0.18 MtCO₂e/yr below** |
@@ -316,6 +317,8 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 | R7 Evidence state | `evidenceState(obs, asOfDate)` | `missing` / `stale` / `unvalidated` / `ok`. Missing or stale evidence produces a *validation note*, never a performance judgement. | All Q4 evidence: synthetic, `unvalidated` |
 
 **Portfolio headline:** the 82% result is a **summary warning**, not a third intervention.
+
+**Display rules (`format.ts`):** emissions (MtCO₂e/yr) to 2 decimals; energy, capacity and counts as whole numbers; percentages as whole numbers; rounding half away from zero; `CO2` shown as `CO₂`. Shortfall reads "0.18 below", "0.05 above" or "on target" (when it rounds to zero). A missing value always reads "Not available", never 0; a missing target reads "(target not available)".
 
 **Date handling:** ISO date strings are parsed as calendar dates (whole-day difference in UTC), so the day count doesn't depend on time zone.
 
