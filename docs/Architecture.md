@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.2, aligned for build (3 Dec 2026). Supersedes v0.1.
+**Status:** v0.2.1 (4 Dec 2026). Supersedes v0.1.
 **Source of requirements:** *NETR Policy Outcomes Dashboard | MVP Build Brief*
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -27,6 +27,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C6 | Fonts and the phone layout (bottom view bar, period as a select) recorded from the design | §4, §12 |
 | C7 | D1, D3, D4 recorded as decided; D7–D8 added | §18 |
 | C8 | Traceability and change-control rules added | §19 |
+| C9 | v0.2.1 (T02): CI split in two. Playwright can only run against a Vercel preview after Vercel has built it, so it also runs against the local build in the main pipeline | §15 |
 
 ---
 
@@ -422,7 +423,9 @@ The representative-user walkthrough (brief §7 step 3) is a manual session and i
 ## 15. Build, CI and deployment
 
 - **Branching:** `main` is protected; feature branches go through PRs; each PR gets a Vercel preview URL.
-- **CI pipeline (GitHub Actions):** install → `tsc --noEmit` → lint → seed validation + unit tests → Playwright e2e against the preview build → `vite build`.
+- **CI pipeline (GitHub Actions), in two workflows:**
+  - `ci.yml` on every PR and on `main`: install → `tsc --noEmit` → lint → seed validation + unit tests → `vite build` → Playwright against the local build. Required to merge.
+  - `e2e-preview.yml` when Vercel reports a preview deployment ready: Playwright against the preview URL, using a Protection Bypass for Automation secret if previews are protected.
 - **Release:** merging to `main` deploys to production on Vercel. The production URL should have restricted access (Vercel password protection or team-only) while the work is in progress.
 - **Environment config:** none needed at runtime. The build stamps its commit SHA into the footer.
 

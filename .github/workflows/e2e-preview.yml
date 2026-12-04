@@ -1,0 +1,36 @@
+# Architecture §15 pipeline, part 2: Playwright against the Vercel preview.
+# Vercel reports each deployment to GitHub; this runs when a preview reports success.
+# Requires the Vercel project to be linked to this repo (T02 hosting step).
+name: E2E (Vercel preview)
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-preview:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment != 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Playwright (preview)
+        run: npm run test:e2e
+        env:
+          BASE_URL: ${{ github.event.deployment_status.environment_url }}
+          # Protection Bypass for Automation, so tests can reach protected previews.
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-preview
+          path: playwright-report
+          retention-days: 7
