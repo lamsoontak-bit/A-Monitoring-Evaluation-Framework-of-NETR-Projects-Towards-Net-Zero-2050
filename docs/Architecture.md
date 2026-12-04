@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.3.5 (4 Dec 2026). Supersedes v0.1–v0.3.4.
+**Status:** v0.3.6 (4 Dec 2026). Supersedes v0.1–v0.3.5.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -36,6 +36,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C14 | v0.3.3 (T07): R5 result states defined (`complete`, `partial`, `refused`, `empty`) | §8 |
 | C15 | v0.3.4 (T08): R6a applies to `outcome` metrics; R6b treats a milestone completed after the snapshot as incomplete at the snapshot; `evaluateTriggers` raises no alerts for periods without project detail | §8 |
 | C16 | v0.3.5 (T09): R7 lives in `evidence.ts`; stale defined (marked stale, or dated more than 92 days before the snapshot); a missing value with a present record is not missing evidence | §5, §8 |
+| C17 | v0.3.6 (T10): selector shapes recorded (`Available<T>`); intervention card titles come from the trigger code; overview summary warning shown with project alerts only; Checkpoint 1 recorded in `docs/checkpoints/` | §8, §9 |
 
 ---
 
@@ -166,7 +167,8 @@ netr-outcomes-dashboard/
 │   ├── Architecture.md           # This file
 │   ├── archive/                  # Superseded drafts (brief v1), history only
 │   ├── Build-Tickets.md          # T01–T19, each citing a section here
-│   └── decisions/                # One short record per architecture change
+│   ├── decisions/                # One short record per architecture change
+│   └── checkpoints/              # §19 coverage checkpoints
 ├── .github/pull_request_template.md
 ├── .github/workflows/ci.yml        # + e2e-preview.yml (§15)
 ├── vercel.json
@@ -330,6 +332,8 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 
 **Earlier periods (Q1–Q3):** `selectors.ts` returns the trend point (estimate, target, attainment, shortfall) and marks every project-level metric and intervention count as `{ state: 'not_available', reason: 'No project detail for this period' }`.
 
+**Selectors:** `selectOverview(seed, periodId)`, `selectProjects(seed, periodId, selectedProjectId)` and `selectInterventions(seed, periodId, selectedInterventionId)` return everything their view shows, already formatted. Any figure that can be absent is `Available<T>` = `{ state: 'value', value }` or `{ state: 'not_available', reason }`.
+
 ---
 
 ## 9. Views
@@ -344,7 +348,7 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 | KPI: avoided emissions vs demo target | Trend point + R3/R4 | "0.82 of 1.00 MtCO₂e/yr (82%) · 0.18 below demo target" + "Estimated" label |
 | KPI: open interventions | Interventions filtered by period | "2 open" |
 | Trend chart (target vs estimate) | `portfolio-trend.json` | SVG line chart; **always unfiltered**; "Annualised rate at quarter end, do not sum" note; table alternative |
-| Alerts list ("Needs attention") | R2, R6 | Each alert links to its project; ends with the portfolio summary-warning item (not an intervention) |
+| Alerts list ("Needs attention") | R2, R6 | Each alert links to its project; ends with the portfolio summary-warning item (not an intervention) when the portfolio is below 90% of the demo target. Shown only for periods with project detail. |
 | Emissions breakdown ("Where the 0.82 comes from") | R5 | Stacked contribution per counted project plus the gap; text explains GRID is excluded as an enabling project and that emissions are demo inputs, not derived from GWh |
 | Earlier periods (Q1–Q3) | Selectors | Explanatory note, project KPIs show "Not available for this period", and a "Go to latest period (2026 Q4)" link |
 
@@ -356,6 +360,7 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 ### 9.3 Policy Interventions
 
 - **Status counts** (Open · In review · Closed) above the queue.
+- **Card title** comes from the trigger code: "Outcome below target" (`OUTCOME_BELOW_90`) or "Critical milestone overdue" (`CRITICAL_MILESTONE_OVERDUE_90`), with the project name beside it. The design's "Solar exports below target" is illustrative wording.
 - **Queue** of open items, each showing trigger (in plain words plus code), evidence (linked observation or milestone IDs with values), the R6c rule check, proposed action, action owner, decision authority, due date, status ("Open / proposed") and the follow-up evidence needed.
 - Read-only. A permanent note says: *"Suggested actions for human review. Decisions are made outside this tool."*
 

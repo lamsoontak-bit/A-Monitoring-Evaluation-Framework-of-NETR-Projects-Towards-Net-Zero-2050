@@ -31,7 +31,8 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 | T19 | Docs, walkthrough and production release | 13, 15 | – | T02, T17, T18; D2, D6 | S |
 
 **Order:** T01 → (T02, T03, T12 in parallel) → T04 → T05 → (T06–T09, T11, T13 in parallel) → T10 → (T14–T16) → (T17, T18) → T19.
-**Coverage checkpoints (Arch §19):** after T10, after T16, before T19.
+**Coverage checkpoints (Arch §19):** after T10 ([Checkpoint 1: pass](checkpoints/checkpoint-1.md)), after T16, before T19.
+**Progress (4 Dec 2026):** T01–T10 built (PRs #2–#11). T02 still needs repo settings (branch rule on `main`) and decision D2.
 
 ---
 
@@ -41,17 +42,17 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 **Implements:** §3, §4, §5 · **Size:** S · **Depends on:** none
 **Scope:** React 18 + Vite + strict TypeScript; ESLint; CSS Modules; Vitest; folder layout exactly as §5; Inter and Space Grotesk self-hosted; `docs/` holds Architecture.md and this file.
 **Acceptance:**
-- [ ] `tsc --noEmit`, lint and an empty Vitest run all pass
-- [ ] Lint fails if any file in `src/domain/` imports React or anything from `components/`, `views/` or `state/` (§5 dependency rule)
-- [ ] No runtime request to any external host, fonts included (§3)
+- [x] `tsc --noEmit`, lint and an empty Vitest run all pass
+- [x] Lint fails if any file in `src/domain/` imports React or anything from `components/`, `views/` or `state/` (§5 dependency rule)
+- [x] No runtime request to any external host, fonts included (§3)
 
 ### T02 · CI pipeline, PR template and hosting
 **Implements:** §15, §16, §19 · **Size:** M · **Depends on:** T01
 **Scope:** GitHub Actions pipeline in the §15 order; `main` protected; Vercel preview per PR; production deploy on merge; Dependabot; commit SHA stamped in the footer; PR template from §19.
 **Acceptance:**
 - [ ] Pipeline runs install → `tsc --noEmit` → lint → seed validation + unit → Playwright against preview → `vite build`, and blocks merge on failure
-- [ ] Each PR shows a preview URL
-- [ ] PR template asks: which section, did the architecture change, do §8 expected values and the §13 checklist still pass
+- [x] Each PR shows a preview URL
+- [x] PR template asks: which section, did the architecture change, do §8 expected values and the §13 checklist still pass
 - [ ] Production URL access-restricted per **D2** (open decision; this step only, does not block other tickets)
 
 ## Data
@@ -60,26 +61,26 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 **Implements:** §6.1, §6.2 · **Size:** M · **Depends on:** T01
 **Scope:** `types.ts` and `schemas.ts` for all 7 record types and every enum in §6.1, including `TriggerCode`, `OutcomeStatus.not_applicable`, `timeBasis`, `emissionsTreatment`, `hasProjectDetail`, `statusLabel`, and `provenance: 'synthetic'` on every record.
 **Acceptance:**
-- [ ] Schemas mirror the types (a type test fails if they drift)
-- [ ] Nullable fields are exactly those §6.2 lists; `null` is accepted, a missing key (`undefined`) is not. Zero stays a valid number: the seed writes missing values as `null` (T04) and R3 handles a zero target (T06)
-- [ ] Period IDs must match `^\d{4}-Q[1-4]$`
+- [x] Schemas mirror the types (a type test fails if they drift)
+- [x] Nullable fields are exactly those §6.2 lists; `null` is accepted, a missing key (`undefined`) is not. Zero stays a valid number: the seed writes missing values as `null` (T04) and R3 handles a zero target (T06)
+- [x] Period IDs must match `^\d{4}-Q[1-4]$`
 
 ### T04 · Synthetic seed (7 JSON files)
 **Implements:** §6.4, §16 · **Size:** M · **Depends on:** T03 · **Artboards:** 3, 4, 5
 **Scope:** `data/*.json` per §5. Values from §6.4 and the design canvas, **not** the prototype: milestone table, result types (EFF `estimated`), trend Q1–Q4, interventions INT-SOL and INT-GRID with the design's wording for actions and follow-up evidence.
 **Acceptance:**
-- [ ] Every record has `provenance: "synthetic"`; no real government data (§1 data rule)
-- [ ] Q1–Q3 have `hasProjectDetail: false` and no snapshots, observations or interventions
-- [ ] GRID-M3 planned `2026-09-27`, completed `null`; Q4 `asOfDate` `2026-12-31`
-- [ ] GRID `emissionsTreatment: enabling_excluded` and no emissions observation; SOL depends on GRID
+- [x] Every record has `provenance: "synthetic"`; no real government data (§1 data rule)
+- [x] Q1–Q3 have `hasProjectDetail: false` and no snapshots, observations or interventions
+- [x] GRID-M3 planned `2026-09-27`, completed `null`; Q4 `asOfDate` `2026-12-31`
+- [x] GRID `emissionsTreatment: enabling_excluded` and no emissions observation; SOL depends on GRID
 
 ### T05 · Seed loader and integrity tests
 **Implements:** §5, §13 · **Size:** S · **Depends on:** T03, T04
 **Scope:** `loadSeed.ts`: import, validate with Zod, index by ID. Build fails on invalid seed.
 **Acceptance:**
-- [ ] Every cross-reference resolves (projectId, periodId, primaryOutcomeMetricId, dependencyProjectIds, evidenceIds)
-- [ ] A broken fixture (bad enum, dangling ID) fails with a message naming the file and record
-- [ ] Interface allows swapping for a data adapter later (§17)
+- [x] Every cross-reference resolves (projectId, periodId, primaryOutcomeMetricId, dependencyProjectIds, evidenceIds)
+- [x] A broken fixture (bad enum, dangling ID) fails with a message naming the file and record
+- [x] Interface allows swapping for a data adapter later (§17)
 
 ## Domain rules
 
@@ -87,43 +88,43 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 **Implements:** §8 (R1–R4) · **Size:** M · **Depends on:** T05
 **Scope:** `countOnSchedule`, `countOutcomeIssues`, `attainment`, `shortfall` in `calculations.ts`; rounding, units and state wording in `format.ts`.
 **Acceptance:**
-- [ ] Q4: 3 of 4 on schedule; 2 of 4 issues (SOL below, GRID at risk, separate lists); SOL 64%; portfolio 82%; shortfall shows 0.18
-- [ ] Calculations keep full precision; only `format.ts` rounds
-- [ ] `attainment` returns `null` for target 0, null target, null value or `lower_is_better`
-- [ ] Negative shortfall reported as exceedance; null input gives null
-- [ ] R2 never reads schedule status (P1)
+- [x] Q4: 3 of 4 on schedule; 2 of 4 issues (SOL below, GRID at risk, separate lists); SOL 64%; portfolio 82%; shortfall shows 0.18
+- [x] Calculations keep full precision; only `format.ts` rounds
+- [x] `attainment` returns `null` for target 0, null target, null value or `lower_is_better`
+- [x] Negative shortfall reported as exceedance; null input gives null
+- [x] R2 never reads schedule status (P1)
 
 ### T07 · Rule R5: emissions aggregation
 **Implements:** §8 (R5) · **Size:** S · **Depends on:** T05 · **Artboard:** 1 (breakdown)
 **Acceptance:**
-- [ ] Q4 = 0.32 + 0.30 + 0.20 = 0.82, GRID excluded and listed as excluded
-- [ ] Mixed unit or mixed `timeBasis` is refused, not summed
-- [ ] A missing contributor marks the result `partial`
-- [ ] Project total matches the Q4 portfolio trend point
+- [x] Q4 = 0.32 + 0.30 + 0.20 = 0.82, GRID excluded and listed as excluded
+- [x] Mixed unit or mixed `timeBasis` is refused, not summed
+- [x] A missing contributor marks the result `partial`
+- [x] Project total matches the Q4 portfolio trend point
 
 ### T08 · Rules R6a–c: triggers, grouping, rule check
 **Implements:** §8 (R6a, R6b, R6c) · **Size:** M · **Depends on:** T05 · **Artboard:** 5
 **Acceptance:**
-- [ ] R6a: 89.9% fires, exactly 90% does not, zero target does not; SOL fires at 64%
-- [ ] R6b: measured to the period `asOfDate`, not today; 91 days fires, exactly 90 does not; GRID fires at 95
-- [ ] Day counts are whole UTC calendar days
-- [ ] R6c: Q4 produces 2 groups matching INT-SOL and INT-GRID; `checkIntervention` confirms both; a mismatched seed gives a validation note
-- [ ] Nothing creates, edits or removes an intervention (P5)
+- [x] R6a: 89.9% fires, exactly 90% does not, zero target does not; SOL fires at 64%
+- [x] R6b: measured to the period `asOfDate`, not today; 91 days fires, exactly 90 does not; GRID fires at 95
+- [x] Day counts are whole UTC calendar days
+- [x] R6c: Q4 produces 2 groups matching INT-SOL and INT-GRID; `checkIntervention` confirms both; a mismatched seed gives a validation note
+- [x] Nothing creates, edits or removes an intervention (P5)
 
 ### T09 · Rule R7: evidence state
 **Implements:** §8 (R7), §11 · **Size:** S · **Depends on:** T05 · **Artboards:** 3, 4
 **Acceptance:**
-- [ ] Returns `missing` / `stale` / `unvalidated` / `ok`
-- [ ] All Q4 evidence returns `unvalidated`
-- [ ] Missing or stale evidence produces a validation note, never a performance status
+- [x] Returns `missing` / `stale` / `unvalidated` / `ok`
+- [x] All Q4 evidence returns `unvalidated`
+- [x] Missing or stale evidence produces a validation note, never a performance status
 
 ### T10 · Selectors (view-models per view)
 **Implements:** §8, §9 · **Size:** M · **Depends on:** T06–T09 · **Artboards:** 1–5
 **Acceptance:**
-- [ ] One selector per view returns everything that view displays; views compute nothing (§5)
-- [ ] Q1–Q3: trend point present; project metrics and intervention counts are `{ state: 'not_available', reason }`; no Q4 values leak
-- [ ] Q4 values match §6.4 and §14
-- [ ] **Checkpoint 1:** run the §19 coverage check for §6 and §8
+- [x] One selector per view returns everything that view displays; views compute nothing (§5)
+- [x] Q1–Q3: trend point present; project metrics and intervention counts are `{ state: 'not_available', reason }`; no Q4 values leak
+- [x] Q4 values match §6.4 and §14
+- [x] **Checkpoint 1:** run the §19 coverage check for §6 and §8
 
 ## App
 
