@@ -189,11 +189,11 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 ### T17 · End-to-end and accessibility tests
 **Implements:** §13, §14 · **Size:** L · **Depends on:** T14–T16
 **Acceptance:**
-- [ ] `hero-demo.spec` follows §14 steps 1–5 exactly
-- [ ] `overview.q4.spec`, `period-switch.spec` (no Q4 project data in Q1–Q3), banner test
-- [ ] Keyboard-only run of the hero demo
-- [ ] axe-core: zero serious/critical issues on all three views
-- [ ] Every row of the §13 acceptance mapping has a passing test
+- [x] `hero-demo.spec` follows §14 steps 1–5 exactly
+- [x] `overview.q4.spec`, `period-switch.spec` (no Q4 project data in Q1–Q3), banner test
+- [x] Keyboard-only run of the hero demo
+- [x] axe-core: zero serious/critical issues on all three views
+- [x] Every row of the §13 acceptance mapping has a passing test
 
 ### T18 · Responsive and contrast pass
 **Implements:** §12 · **Size:** M · **Depends on:** T14–T16 · **Artboard:** 6
