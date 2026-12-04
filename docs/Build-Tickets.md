@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Build Tickets
 
-**Built from:** Architecture v0.3 (4 Dec 2026), the top source document. Each ticket cites the section it implements; acceptance criteria are taken from the architecture's own tables.
+**Built from:** Architecture (top source document; current version v0.4). Each ticket cites the section it implements; acceptance criteria are taken from the architecture's own tables.
 **Visual spec:** design canvas "NETR Dashboard Screens", artboards 1–6 plus the shared header.
 **Rule:** if a ticket shows the architecture is wrong, update the architecture in the same PR (Architecture §19). Do not build from the superseded HTML prototype.
 
@@ -31,9 +31,8 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 | T19 | Docs, walkthrough and production release | 13, 15 | – | T02, T17, T18; D2, D6 | S |
 
 **Order:** T01 → (T02, T03, T12 in parallel) → T04 → T05 → (T06–T09, T11, T13 in parallel) → T10 → (T14–T16) → (T17, T18) → T19.
-**Coverage checkpoints (Arch §19):** after T10 ([Checkpoint 1: pass](checkpoints/checkpoint-1.md)), after T16, before T19.
-**Progress (4 Dec 2026):** T01–T10 built and merged (PRs #1–#11). T11–T13 built (PRs #21–#23, stacked, awaiting merge). T02 still needs repo settings (branch rule on `main`) and decision D2.
-**Built from:** Architecture v0.3.9.
+**Coverage checkpoints (Arch §19):** after T10 ([Checkpoint 1: pass](checkpoints/checkpoint-1.md)), after T16 ([Checkpoint 2: pass](checkpoints/checkpoint-2.md)), before T19.
+**Progress (4 Dec 2026):** T01–T10 built and merged (PRs #1–#11). T11–T16 built (PRs #21–#26, stacked, awaiting merge). T02 still needs repo settings (branch rule on `main`) and decision D2.
 
 ---
 
@@ -163,27 +162,27 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 ### T14 · Portfolio Overview view
 **Implements:** §9.1 · **Size:** M · **Depends on:** T10, T11, T13 · **Artboards:** 1, 2, 6
 **Acceptance:**
-- [ ] Q4 KPIs: 3 of 4 · 2 of 4 (1 below, 1 at risk) · 0.82 of 1.00 MtCO₂e/yr (82%), 0.18 below, Estimated · 2 open
-- [ ] "Needs attention" lists SOL and GRID linking to their projects, then the summary-warning item
-- [ ] Emissions breakdown panel present
-- [ ] Q2 matches artboard 2: note, "Not available for this period" KPIs, 0.40 of 0.50 (80%), "Go to latest period" link
+- [x] Q4 KPIs: 3 of 4 · 2 of 4 (1 below, 1 at risk) · 0.82 of 1.00 MtCO₂e/yr (82%), 0.18 below, Estimated · 2 open
+- [x] "Needs attention" lists SOL and GRID linking to their projects, then the summary-warning item
+- [x] Emissions breakdown panel present
+- [x] Q2 matches artboard 2: note, "Not available for this period" KPIs, 0.40 of 0.50 (80%), "Go to latest period" link
 
 ### T15 · Project Performance view
 **Implements:** §9.2 · **Size:** L · **Depends on:** T10, T11, T13 · **Artboards:** 3, 4
 **Acceptance:**
-- [ ] Table columns: Schedule, Physical output, Primary outcome, Evidence, Dependency, each with its own status
-- [ ] SOL detail: 100 MW on schedule alongside 64 of 100 GWh (64%) below target; grid constraint risk; depends on GRID (delayed, 95 days overdue); link to INT-SOL
-- [ ] GRID detail: milestone list with feeder connection 95 days overdue; emissions "Not applicable (enabling project)"; enables SOL; link to INT-GRID
-- [ ] Selecting a project updates the hash and moves focus to the detail heading
+- [x] Table columns: Schedule, Physical output, Primary outcome, Evidence, Dependency, each with its own status
+- [x] SOL detail: 100 MW on schedule alongside 64 of 100 GWh (64%) below target; grid constraint risk; depends on GRID (delayed, 95 days overdue); link to INT-SOL
+- [x] GRID detail: milestone list with feeder connection 95 days overdue; emissions "Not applicable (enabling project)"; enables SOL; link to INT-GRID
+- [x] Selecting a project updates the hash and moves focus to the detail heading
 
 ### T16 · Policy Interventions view
 **Implements:** §9.3 · **Size:** M · **Depends on:** T10, T11, T12 · **Artboard:** 5
 **Acceptance:**
-- [ ] Status counts: Open 2 · In review 0 · Closed 0
-- [ ] Each card: trigger in words + code, evidence with values, rule check, action, owner, decision authority, due 15 Jan 2027, "Open / proposed", follow-up evidence
-- [ ] Permanent human-review note; no control that creates, sends or approves anything
-- [ ] Each card links back to its project
-- [ ] **Checkpoint 2:** run the §19 coverage check for §9–§12
+- [x] Status counts: Open 2 · In review 0 · Closed 0
+- [x] Each card: trigger in words + code, evidence with values, rule check, action, owner, decision authority, due 15 Jan 2027, "Open / proposed", follow-up evidence
+- [x] Permanent human-review note; no control that creates, sends or approves anything
+- [x] Each card links back to its project
+- [x] **Checkpoint 2:** run the §19 coverage check for §9–§12
 
 ## Quality and release
 
@@ -214,7 +213,7 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 
 ---
 
-## Coverage check (Architecture v0.3 → tickets)
+## Coverage check (Architecture → tickets)
 
 | Arch § | Tickets |
 |---|---|
