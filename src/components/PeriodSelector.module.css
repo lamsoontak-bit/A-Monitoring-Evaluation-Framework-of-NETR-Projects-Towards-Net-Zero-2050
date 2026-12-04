@@ -35,7 +35,7 @@
 .option span {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: var(--touch-target);
   padding: var(--space-2) var(--space-3);
   border-radius: 4px;
   color: var(--on-navy);
