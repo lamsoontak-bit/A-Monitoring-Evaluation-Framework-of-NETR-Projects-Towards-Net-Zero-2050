@@ -9,9 +9,13 @@ A static, read-only dashboard that helps a policy officer see whether pilot proj
 - [Architecture](docs/Architecture.md): the source of truth for the build
 - [Build tickets](docs/Build-Tickets.md): T01–T19, each citing the architecture section it implements
 - [Demo script](docs/demo-script.md): the five-step hero demo (Architecture §14)
-- [Walkthrough notes template](docs/walkthrough/walkthrough-notes-template.md): for the session with a representative user (D6)
+- [Walkthrough notes template](docs/walkthrough/walkthrough-notes-template.md): for the session with a representative user (D6); a [fictional worked example](docs/walkthrough/SAMPLE-session-fictional.md) shows how to fill it in (not evidence)
 - Coverage checkpoints: [1](docs/checkpoints/checkpoint-1.md) (domain), [2](docs/checkpoints/checkpoint-2.md) (views), [3](docs/checkpoints/checkpoint-3.md) (release)
 - [Archived draft brief](docs/archive/brief-v1-3-initiatives.md): superseded, history only
+
+## Status
+
+Release candidate `v1.0.0-rc1`: all build tickets done; awaiting the user walkthrough (D6) before `v1.0.0`.
 
 ## Run locally
 
