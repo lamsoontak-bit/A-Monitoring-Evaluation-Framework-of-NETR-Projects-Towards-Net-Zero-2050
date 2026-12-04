@@ -8,10 +8,10 @@ interface Props {
   /** e.g. "of 4" or "of 1.00 MtCO₂e/yr". */
   comparison?: ReactNode;
   /** Result type tag, e.g. "Estimated". */
-  tag?: string;
+  tag?: string | undefined;
   /** Supporting line under the figure. */
   note?: ReactNode;
-  link?: { href: string; label: string };
+  link?: { href: string; label: string } | undefined;
 }
 
 /** One KPI: value, unit/comparison, result-type tag, optional link (Architecture §10). */
