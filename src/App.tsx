@@ -4,12 +4,12 @@ import { AppLayout } from './components/AppLayout';
 import { PeriodSelector } from './components/PeriodSelector';
 import { ScopeLabel } from './components/ScopeLabel';
 import { ViewNav } from './components/ViewNav';
-import { selectInterventions, selectOverview } from './domain/selectors';
+import { selectInterventions, selectOverview, selectProjects } from './domain/selectors';
 import { useAppState } from './state/AppState';
 import { PortfolioOverview } from './views/PortfolioOverview/PortfolioOverview';
+import { ProjectPerformance } from './views/ProjectPerformance/ProjectPerformance';
 
 const PENDING_TITLES = {
-  projects: 'Project performance',
   interventions: 'Policy interventions',
 } as const;
 
@@ -32,6 +32,8 @@ export function App() {
     >
       {state.view === 'overview' ? (
         <PortfolioOverview vm={overview} />
+      ) : state.view === 'projects' ? (
+        <ProjectPerformance vm={selectProjects(seed, state.periodId, state.selectedProjectId)} />
       ) : (
         <>
           <ScopeLabel period={overview.period} />
