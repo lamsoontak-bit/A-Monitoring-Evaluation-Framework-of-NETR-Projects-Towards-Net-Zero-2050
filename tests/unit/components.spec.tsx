@@ -97,7 +97,10 @@ describe('PeriodSelector (§10, §12)', () => {
   });
 
   it('marks the current period and announces it via aria-live', () => {
-    expect(out).toMatch(/value="2026-Q4" checked=""/);
+    const radios = out.match(/<input type="radio"[^>]*>/g) ?? [];
+    const checked = radios.filter((r) => r.includes('checked'));
+    expect(checked).toHaveLength(1);
+    expect(checked[0]).toContain('value="2026-Q4"');
     expect(out).toContain('aria-live="polite"');
     expect(out).toContain('Showing 2026 Q4');
   });
