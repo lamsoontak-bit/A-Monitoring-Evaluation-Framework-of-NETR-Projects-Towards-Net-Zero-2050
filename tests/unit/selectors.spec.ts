@@ -74,6 +74,11 @@ describe('Portfolio Overview, Q4 (§9.1, §14 steps 1–2)', () => {
       ['Bioenergy', '0.20', true],
     ]);
     expect([b.totalText, b.targetText, b.gapText, b.state]).toEqual(['0.82', '1.00', '0.18', 'complete']);
+    expect(b.contributions.map((c) => [c.targetText, c.shortfallText])).toEqual([
+      ['0.50', '0.18 below'],
+      ['0.30', 'on target'],
+      ['0.20', 'on target'],
+    ]);
     expect(b.excluded.map((p) => p.name)).toEqual(['Grid Upgrade Pilot']);
   });
 });
