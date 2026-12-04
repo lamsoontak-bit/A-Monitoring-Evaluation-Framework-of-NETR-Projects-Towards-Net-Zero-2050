@@ -32,7 +32,7 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 
 **Order:** T01 → (T02, T03, T12 in parallel) → T04 → T05 → (T06–T09, T11, T13 in parallel) → T10 → (T14–T16) → (T17, T18) → T19.
 **Coverage checkpoints (Arch §19):** after T10 ([Checkpoint 1: pass](checkpoints/checkpoint-1.md)), after T16 ([Checkpoint 2: pass](checkpoints/checkpoint-2.md)), before T19.
-**Progress (4 Dec 2026):** T01–T16 built and merged to `main` (PRs #1–#11, #21–#26) and deployed to production on Vercel. Remaining: T17–T19. T02 still needs repo settings (branch rule on `main`) and decision D2.
+**Progress (4 Dec 2026):** T01–T16 built and merged to `main` (PRs #1–#11, #21–#26) and deployed to production on Vercel. T17 (PR #29) and T18 (PR #30) built, CI green, awaiting merge. Remaining: T19 (needs decisions D2 and D6). T02 still needs repo settings (branch rule on `main`) and decision D2.
 
 ---
 
@@ -198,9 +198,9 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 ### T18 · Responsive and contrast pass
 **Implements:** §12 · **Size:** M · **Depends on:** T14–T16 · **Artboard:** 6
 **Acceptance:**
-- [ ] Usable at 360 px; tables stack into cards below 600 px; no horizontal page scroll
-- [ ] Touch targets ≥ 44 px; visible focus ring everywhere
-- [ ] Contrast passes WCAG 2.2 AA
+- [x] Usable at 360 px; tables stack into cards below 600 px; no horizontal page scroll
+- [x] Touch targets ≥ 44 px; visible focus ring everywhere
+- [x] Contrast passes WCAG 2.2 AA
 
 ### T19 · Docs, walkthrough and production release
 **Implements:** §13, §15 · **Size:** S · **Depends on:** T02, T17, T18; decisions D2, D6
