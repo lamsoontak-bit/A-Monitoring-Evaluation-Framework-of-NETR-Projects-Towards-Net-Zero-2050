@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.3 (4 Dec 2026). Supersedes v0.1–v0.2.2.
+**Status:** v0.3.1 (4 Dec 2026). Supersedes v0.1–v0.3.
 **Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
@@ -31,6 +31,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C9 | v0.2.1 (T02): CI split in two. Playwright can only run against a Vercel preview after Vercel has built it, so it also runs against the local build in the main pipeline | §15 |
 | C10 | v0.2.2 (T03): nullable fields listed explicitly; `statusLabel` covers all three statuses; ID format and strict schemas recorded | §6.2 |
 | C11 | v0.3 (T04): this document becomes the top source; draft brief archived; brief references restated here; primary user recorded; seed details for EFF/BIO milestones and the GRID works observation added | header, §1, §4, §5, §6, §13 |
+| C12 | v0.3.1 (T05): `bundledSeed.ts` added as today's seed source; integrity rules listed; `vite build` fails on an invalid seed | §5, §13, §17 |
 
 ---
 
@@ -136,7 +137,8 @@ netr-outcomes-dashboard/
 │   ├── domain/                   # Pure TS, no React imports
 │   │   ├── types.ts              # Interfaces + enums (§6)
 │   │   ├── schemas.ts            # Zod schemas mirroring types.ts
-│   │   ├── loadSeed.ts           # Import + validate + index by id
+│   │   ├── loadSeed.ts           # Validate + integrity checks + index by id (pure)
+│   │   ├── bundledSeed.ts        # Today's source: imports data/*.json, calls loadSeed
 │   │   ├── calculations.ts       # Rules 1–5 (§8)
 │   │   ├── triggers.ts           # Rule 6 trigger evaluation (§8)
 │   │   ├── selectors.ts          # View-model builders per view
@@ -404,11 +406,13 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 
 | Layer | What is tested | Tool |
 |---|---|---|
-| Seed validation | All JSON parses against the Zod schemas; IDs referenced in cross-links exist | Vitest |
+| Seed validation | All JSON parses against the Zod schemas; integrity rules below hold. Runs in the unit suite and as a Vite build plugin, so `vite build` fails on an invalid seed (locally, in CI and on Vercel) | Vitest + Vite plugin |
 | Domain unit tests | R1–R7 including boundaries: exactly 90%, exactly 90 days, zero target, null estimate, exceedance (negative shortfall), mixed units refused, enabling project excluded | Vitest |
 | Selectors | Q1–Q3 return `not_available` for project-level data; Q4 values match §6.4 | Vitest |
 | End to end | The hero demo script (§14) plus the acceptance checklist below | Playwright |
 | Accessibility | Keyboard-only run through the hero demo; axe scan on all three views | Playwright + axe-core |
+
+**Seed integrity rules** (`loadSeed.ts`, each failure names the file and record): IDs unique per file; one snapshot per project and period; every project, period, primary-outcome, dependency and evidence reference resolves; a primary outcome is an `outcome` metric of the same project and period; no self-dependency; evidence belongs to the intervention's project; periods without project detail hold no project records; every period has exactly one trend point.
 
 **Acceptance checklist:**
 
@@ -460,7 +464,7 @@ A walkthrough with a representative user (D6) is a manual session and is recorde
 
 | Deferred capability | Where it would connect |
 |---|---|
-| Live agency feeds / database | Swap `loadSeed.ts` for a data adapter with the same interface; schemas stay as the contract |
+| Live agency feeds / database | Replace `bundledSeed.ts` with a data adapter that returns the same raw files and passes them to `loadSeed`; schemas and integrity rules stay as the contract |
 | More projects / NETR levers | `Project.lever` already present; add lever filter (trend stays unfiltered unless matching history exists) |
 | Historical project detail | Add Q1–Q3 snapshots; selectors already handle period coverage |
 | Approval workflow | Extend `InterventionStatus`; add audit fields; needs auth |
