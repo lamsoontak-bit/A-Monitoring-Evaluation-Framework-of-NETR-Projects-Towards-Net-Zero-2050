@@ -19,7 +19,9 @@ test('no wording claims official status or a national verdict', async ({ page })
   for (const hash of ['#overview/2026-Q4', '#projects/2026-Q4/GRID', '#interventions/2026-Q4']) {
     await page.goto(`/${hash}`);
     const text = (await page.locator('main').innerText()).toLowerCase();
-    for (const phrase of ['on track for net zero', 'off track for net zero', 'official figure', 'approved', 'directive issued']) {
+    // Phrases that would claim a verdict or a decision. ("Nothing here is sent, approved or assigned
+    // automatically" is the opposite claim, so the bare word "approved" is not checked.)
+    for (const phrase of ['on track for net zero', 'off track for net zero', 'official figure', 'has been approved', 'approval granted', 'directive issued']) {
       expect(text, `${hash} contains "${phrase}"`).not.toContain(phrase);
     }
   }
