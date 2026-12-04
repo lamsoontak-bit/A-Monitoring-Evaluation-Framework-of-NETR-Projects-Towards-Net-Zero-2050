@@ -32,7 +32,7 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 
 **Order:** T01 → (T02, T03, T12 in parallel) → T04 → T05 → (T06–T09, T11, T13 in parallel) → T10 → (T14–T16) → (T17, T18) → T19.
 **Coverage checkpoints (Arch §19):** after T10 ([Checkpoint 1: pass](checkpoints/checkpoint-1.md)), after T16 ([Checkpoint 2: pass](checkpoints/checkpoint-2.md)), before T19 ([Checkpoint 3: pass](checkpoints/checkpoint-3.md)).
-**Progress (4 Dec 2026):** T01–T19 built; T17 and T18 merged (PRs #29, #30) and deployed to the access-restricted production URL; T19 in PR #31. Still open: the walkthrough session with a representative user (D6), and the T02 branch rule on `main` (a repo setting only the owner can change).
+**Progress (4 Dec 2026):** T01–T19 built, merged to `main` (last: PRs #29–#31) and deployed to the access-restricted production URL. Still open: the walkthrough session with a representative user (D6), and the branch rule on `main` (a repo setting only the owner can change).
 
 ---
 
