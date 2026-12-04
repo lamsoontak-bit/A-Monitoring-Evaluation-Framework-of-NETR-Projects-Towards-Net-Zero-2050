@@ -1,6 +1,6 @@
 # NETR Policy Outcomes Dashboard: Build Tickets
 
-**Built from:** Architecture v0.2 (3 Dec 2026). Each ticket cites the section it implements; acceptance criteria are taken from the architecture's own tables.
+**Built from:** Architecture v0.3 (4 Dec 2026), the top source document. Each ticket cites the section it implements; acceptance criteria are taken from the architecture's own tables.
 **Visual spec:** design canvas "NETR Dashboard Screens", artboards 1–6 plus the shared header.
 **Rule:** if a ticket shows the architecture is wrong, update the architecture in the same PR (Architecture §19). Do not build from the superseded HTML prototype.
 
@@ -39,7 +39,7 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 
 ### T01 · Scaffold repo and tooling
 **Implements:** §3, §4, §5 · **Size:** S · **Depends on:** none
-**Scope:** React 18 + Vite + strict TypeScript; ESLint; CSS Modules; Vitest; folder layout exactly as §5; Inter and Space Grotesk self-hosted; `docs/` holds Architecture.md, MVP-Build-Brief.md and this file.
+**Scope:** React 18 + Vite + strict TypeScript; ESLint; CSS Modules; Vitest; folder layout exactly as §5; Inter and Space Grotesk self-hosted; `docs/` holds Architecture.md and this file.
 **Acceptance:**
 - [ ] `tsc --noEmit`, lint and an empty Vitest run all pass
 - [ ] Lint fails if any file in `src/domain/` imports React or anything from `components/`, `views/` or `state/` (§5 dependency rule)
@@ -212,7 +212,7 @@ Sizes: S ≈ half a day, M ≈ 1–2 days, L ≈ 3+ days.
 
 ---
 
-## Coverage check (Architecture v0.2 → tickets)
+## Coverage check (Architecture v0.3 → tickets)
 
 | Arch § | Tickets |
 |---|---|

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "2026-Q1",
+    "label": "2026 Q1",
+    "asOfDate": "2026-03-31",
+    "hasProjectDetail": false,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "2026-Q2",
+    "label": "2026 Q2",
+    "asOfDate": "2026-06-30",
+    "hasProjectDetail": false,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "2026-Q3",
+    "label": "2026 Q3",
+    "asOfDate": "2026-09-30",
+    "hasProjectDetail": false,
+    "provenance": "synthetic"
+  },
+  {
+    "id": "2026-Q4",
+    "label": "2026 Q4",
+    "asOfDate": "2026-12-31",
+    "hasProjectDetail": true,
+    "provenance": "synthetic"
+  }
+]

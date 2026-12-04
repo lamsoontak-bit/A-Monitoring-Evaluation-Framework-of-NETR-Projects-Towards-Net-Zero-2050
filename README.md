@@ -8,6 +8,7 @@ A static, read-only dashboard that helps a policy officer see whether pilot proj
 
 - [Architecture](docs/Architecture.md): the source of truth for the build
 - [Build tickets](docs/Build-Tickets.md): T01–T19, each citing the architecture section it implements
+- [Archived draft brief](docs/archive/brief-v1-3-initiatives.md): superseded, history only
 
 ## Run locally
 

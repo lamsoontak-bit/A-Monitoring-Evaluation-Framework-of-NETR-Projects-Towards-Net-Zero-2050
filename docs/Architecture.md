@@ -1,17 +1,18 @@
 # NETR Policy Outcomes Dashboard: Architecture
 
-**Status:** v0.2.2 (4 Dec 2026). Supersedes v0.1.
-**Source of requirements:** *NETR Policy Outcomes Dashboard | MVP Build Brief*
+**Status:** v0.3 (4 Dec 2026). Supersedes v0.1–v0.2.2.
+**Source of requirements:** this document. There is no separate current brief; the first draft brief (3 initiatives) is archived at `docs/archive/brief-v1-3-initiatives.md`.
 **Data classification:** Synthetic demonstration data only. Not official NETR data, targets, thresholds or policy decisions.
 
 ### Document hierarchy
 
 When two sources disagree, the higher one wins and the lower one is corrected.
 
-1. **MVP Build Brief**: requirements
-2. **This architecture**: how the requirements are built (source of truth for the build)
-3. **Build tickets** (`docs/Build-Tickets.md`): each cites the section it implements
-4. **Code**
+1. **This architecture**: what the MVP must do and how it is built (source of truth)
+2. **Build tickets** (`docs/Build-Tickets.md`): each cites the section it implements
+3. **Code**
+
+The archived draft brief is history only. Where it differs (3 energy-efficiency initiatives, one period, one indicator), this document wins.
 
 The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows this document for behaviour and content and adds only look and layout. The **HTML prototype** ("NETR Pilot Outcomes Review") is reference only and is superseded by this document: its IDs, enums, hash links, seed editor and dark theme are not to be built.
 
@@ -29,6 +30,7 @@ The **design canvas** ("NETR Dashboard Screens") is the visual spec. It follows 
 | C8 | Traceability and change-control rules added | §19 |
 | C9 | v0.2.1 (T02): CI split in two. Playwright can only run against a Vercel preview after Vercel has built it, so it also runs against the local build in the main pipeline | §15 |
 | C10 | v0.2.2 (T03): nullable fields listed explicitly; `statusLabel` covers all three statuses; ID format and strict schemas recorded | §6.2 |
+| C11 | v0.3 (T04): this document becomes the top source; draft brief archived; brief references restated here; primary user recorded; seed details for EFF/BIO milestones and the GRID works observation added | header, §1, §4, §5, §6, §13 |
 
 ---
 
@@ -39,6 +41,8 @@ The MVP shows how a policy officer preparing a quarterly portfolio review can:
 1. see that the projects are **on schedule** while their **outcomes fall short**,
 2. trace that shortfall to the evidence behind it, and
 3. find the proposed response, who owns it and when it is due.
+
+**Primary user:** an Energy Division policy officer preparing a quarterly portfolio review (capstone persona: Ms. Fatimah). She can already see which projects are on schedule; she cannot yet see whether they deliver their intended outcomes.
 
 It is a **pilot portfolio overview, not a national scorecard**. It does not decide whether Malaysia is on track for Net Zero 2050. Approving a response is always a human decision made outside the app.
 
@@ -97,7 +101,7 @@ There are no outbound network calls at runtime, no cookies and no stored user da
 
 ## 4. Technology choices
 
-The brief records TypeScript, GitHub and Vercel as preferences from earlier discussions, not hard requirements. The proposed stack keeps the app small and the code easy to export.
+TypeScript, GitHub and Vercel were preferences from earlier discussions, not hard requirements. The proposed stack keeps the app small and the code easy to export.
 
 | Concern | Choice | Rationale | Alternatives if the platform changes |
 |---|---|---|---|
@@ -153,11 +157,13 @@ netr-outcomes-dashboard/
 │   └── e2e/                      # Playwright: hero demo, acceptance checklist
 ├── docs/
 │   ├── Architecture.md           # This file
-│   ├── MVP-Build-Brief.md
+│   ├── archive/                  # Superseded drafts (brief v1), history only
 │   ├── Build-Tickets.md          # T01–T19, each citing a section here
 │   └── decisions/                # One short record per architecture change
 ├── .github/pull_request_template.md
-├── .github/workflows/ci.yml
+├── .github/workflows/ci.yml        # + e2e-preview.yml (§15)
+├── vercel.json
+├── playwright.config.ts
 └── package.json
 ```
 
@@ -167,7 +173,7 @@ netr-outcomes-dashboard/
 
 ## 6. Data model
 
-This follows §5 of the brief: stable IDs, JSON-compatible records, decimal numbers, ISO dates and `null` for missing values.
+Records use stable IDs, JSON-compatible values, decimal numbers, ISO dates and `null` for missing values.
 
 ### 6.1 Enums
 
@@ -189,7 +195,7 @@ type TriggerCode    = 'OUTCOME_BELOW_90' | 'CRITICAL_MILESTONE_OVERDUE_90';
 
 ### 6.2 Records
 
-| Record | Fields (minimum from brief, plus additions in *italics*) |
+| Record | Fields (*italics*: added during design alignment) |
 |---|---|
 | `Period` | *`id`* (`2026-Q4`), *`label`*, *`asOfDate`* (snapshot date for overdue tests), *`hasProjectDetail`* |
 | `Project` | `id`, `name`, `lever`, `region`, `ownerRole`, `description`, *`emissionsTreatment`* (`counted` \| `enabling_excluded`), *`provenance`* |
@@ -245,7 +251,8 @@ erDiagram
   | GRID-M2 | GRID | Line reinforcement | 2026-08-31 | 2026-09-02 | no |
   | GRID-M3 | GRID | Solar feeder connection | 2026-09-27 | `null` | yes |
 
-  EFF and BIO milestones are not shown in the design; the seed gives each one completed critical milestone (EFF "20 sites upgraded", BIO "10 MW commissioned"), both on time.
+  EFF and BIO milestones are not shown in the design; the seed gives each one completed critical milestone, both on time: EFF-M1 "20 sites upgraded" (planned 2026-11-30, done 2026-11-21) and BIO-M1 "10 MW commissioned" (planned 2026-10-31, done 2026-10-22).
+- **GRID works output:** an `output` observation `GRID-Q4-WORKS` (2 of 3 works, `reported`, confidence `high`, source "Synthetic scenario: works progress report") backs the milestone evidence panel in the design.
 - **Primary outcome result types:** SOL exports `reported`, BIO generation `reported`, EFF savings `estimated` (savings are measured against a baseline), GRID `forecast` with `value: null`. All emissions observations are `estimated`, `timeBasis: annualised`.
 - **Evidence** for every Q4 observation: `validationStatus: unvalidated`, source labels prefixed "Synthetic scenario:", as shown in the design.
 - SOL's `dependencyProjectIds` = `["GRID"]`.
@@ -257,7 +264,7 @@ erDiagram
 
 ## 7. Application state and navigation
 
-There is a **single state object**, as the brief requires:
+There is a **single state object**:
 
 ```ts
 interface AppState {
@@ -400,10 +407,10 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 | Seed validation | All JSON parses against the Zod schemas; IDs referenced in cross-links exist | Vitest |
 | Domain unit tests | R1–R7 including boundaries: exactly 90%, exactly 90 days, zero target, null estimate, exceedance (negative shortfall), mixed units refused, enabling project excluded | Vitest |
 | Selectors | Q1–Q3 return `not_available` for project-level data; Q4 values match §6.4 | Vitest |
-| End to end | The hero demo script (§14) plus the brief's acceptance checklist | Playwright |
+| End to end | The hero demo script (§14) plus the acceptance checklist below | Playwright |
 | Accessibility | Keyboard-only run through the hero demo; axe scan on all three views | Playwright + axe-core |
 
-**Acceptance checklist mapping (from brief §7):**
+**Acceptance checklist:**
 
 | Check | Covered by |
 |---|---|
@@ -415,7 +422,7 @@ Everything is in `src/domain/`. Each function is pure and has unit tests. **Calc
 | Full keyboard path; no reliance on colour | e2e keyboard + axe |
 | No official claim or national verdict | Banner test + content review |
 
-The representative-user walkthrough (brief §7 step 3) is a manual session and is recorded in `docs/` as notes.
+A walkthrough with a representative user (D6) is a manual session and is recorded in `docs/` as notes.
 
 ---
 

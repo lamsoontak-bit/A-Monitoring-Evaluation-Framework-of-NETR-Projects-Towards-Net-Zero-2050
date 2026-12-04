@@ -1,0 +1,50 @@
+[
+  {
+    "periodId": "2026-Q1",
+    "scopeId": "PILOT-4",
+    "asOfDate": "2026-03-31",
+    "value": 0.2,
+    "target": 0.25,
+    "unit": "MtCO2e/yr",
+    "resultType": "estimated",
+    "sourceLabel": "Synthetic scenario: portfolio estimate",
+    "coverageNote": "Portfolio estimate only. Project-level detail not available for this period.",
+    "provenance": "synthetic"
+  },
+  {
+    "periodId": "2026-Q2",
+    "scopeId": "PILOT-4",
+    "asOfDate": "2026-06-30",
+    "value": 0.4,
+    "target": 0.5,
+    "unit": "MtCO2e/yr",
+    "resultType": "estimated",
+    "sourceLabel": "Synthetic scenario: portfolio estimate",
+    "coverageNote": "Portfolio estimate only. Project-level detail not available for this period.",
+    "provenance": "synthetic"
+  },
+  {
+    "periodId": "2026-Q3",
+    "scopeId": "PILOT-4",
+    "asOfDate": "2026-09-30",
+    "value": 0.65,
+    "target": 0.75,
+    "unit": "MtCO2e/yr",
+    "resultType": "estimated",
+    "sourceLabel": "Synthetic scenario: portfolio estimate",
+    "coverageNote": "Portfolio estimate only. Project-level detail not available for this period.",
+    "provenance": "synthetic"
+  },
+  {
+    "periodId": "2026-Q4",
+    "scopeId": "PILOT-4",
+    "asOfDate": "2026-12-31",
+    "value": 0.82,
+    "target": 1.0,
+    "unit": "MtCO2e/yr",
+    "resultType": "estimated",
+    "sourceLabel": "Synthetic scenario: portfolio estimate",
+    "coverageNote": "Sum of Solar, Efficiency and Bioenergy estimates. Grid Upgrade Pilot is excluded as an enabling project; its benefit is counted under Solar.",
+    "provenance": "synthetic"
+  }
+]
